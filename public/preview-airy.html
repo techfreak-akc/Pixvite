@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Option B — Airy Card</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f4ef;
+    --card: #ffffff;
+    --accent: #3d7a4f;   /* forest green — dino */
+    --accent-light: #e8f5ec;
+    --text: #1c1c1e;
+    --muted: #7a7a7a;
+    --border: #e8e4de;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1.25rem 6rem;
+  }
+
+  /* ── Animations ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0.6); opacity: 0; }
+    70%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .reveal { opacity: 0; animation: slideUp 0.65s cubic-bezier(.22,1,.36,1) forwards; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.2s; }
+  .d3 { animation-delay: 0.35s; }
+  .d4 { animation-delay: 0.5s; }
+  .d5 { animation-delay: 0.65s; }
+  .d6 { animation-delay: 0.8s; }
+
+  /* ── Outer wrap ── */
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* ── Hero card ── */
+  .hero {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .dino {
+    font-size: 4.5rem;
+    display: block;
+    margin-bottom: 1.25rem;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .pill {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 99px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 8vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 0.75rem;
+  }
+
+  /* ── Detail cards ── */
+  .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .detail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.1rem 1rem;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+  }
+
+  .detail-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  .detail-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .detail-value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  /* ── Message card ── */
+  .message-card {
+    background: var(--accent-light);
+    border-radius: 20px;
+    padding: 1.4rem 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #2a5238;
+    border: 1px solid rgba(61,122,79,0.15);
+  }
+
+  .message-card .quote-mark {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.3;
+    font-family: 'DM Serif Display', serif;
+    display: block;
+    margin-bottom: -0.5rem;
+  }
+
+  /* ── RSVP card ── */
+  .rsvp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem 1.5rem 1.75rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .rsvp-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+
+  .rsvp-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .form { display: flex; flex-direction: column; gap: 0.65rem; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  input, select {
+    padding: 0.8rem 0.9rem;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  input::placeholder { color: #bbb; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  /* attending toggle */
+  .toggle-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .toggle-btn {
+    padding: 0.75rem;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .toggle-btn.yes { --c: var(--accent); }
+  .toggle-btn.no  { --c: #c0392b; }
+
+  .toggle-btn.active {
+    background: var(--c);
+    border-color: var(--c);
+    color: #fff;
+  }
+
+  .toggle-btn:not(.active):hover {
+    border-color: var(--c);
+    color: var(--c);
+  }
+
+  .btn {
+    margin-top: 0.5rem;
+    padding: 1rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); opacity: 0.95; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #b5af a8;
+    color: #b5b0a8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* toggle JS behaviour */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero reveal d1">
+    <span class="dino">🦕</span>
+    <span class="pill">You're Invited</span>
+    <h1>Liam's <em>5th</em><br>Birthday Party</h1>
+    <p class="sub">The dinos are dusting off their party hats.<br>We hope you'll join the herd.</p>
+  </div>
+
+  <!-- Details -->
+  <div class="details reveal d2">
+    <div class="detail-card">
+      <span class="detail-icon">📅</span>
+      <div class="detail-label">When</div>
+      <div class="detail-value">Saturday<br>July 12 · 2 PM</div>
+    </div>
+    <div class="detail-card">
+      <span class="detail-icon">📍</span>
+      <div class="detail-label">Where</div>
+      <div class="detail-value">Sunridge Park<br>Pavilion B</div>
+    </div>
+    <div class="detail-card">
+      <span class="detail-icon">🎂</span>
+      <div class="detail-label">Turning</div>
+      <div class="detail-value">5 years old!</div>
+    </div>
+    <div class="detail-card">
+      <span class="detail-icon">👗</span>
+      <div class="detail-label">Dress</div>
+      <div class="detail-value">Dino gear<br>encouraged</div>
+    </div>
+  </div>
+
+  <!-- Message -->
+  <div class="message-card reveal d3">
+    <span class="quote-mark">"</span>
+    We're throwing Liam a proper prehistoric celebration — think dino eggs, cake, and probably a lot of roaring. We'd love for your family to be part of it.
+  </div>
+
+  <!-- RSVP -->
+  <div class="rsvp-card reveal d4">
+    <h2>Will you join us? 🎉</h2>
+    <p>Takes 30 seconds · No account needed</p>
+    <div class="form">
+      <div class="field">
+        <label>Your name</label>
+        <input type="text" placeholder="Sarah Johnson" />
+      </div>
+      <div class="field">
+        <label>Email (we'll send you a reminder)</label>
+        <input type="email" placeholder="sarah@example.com" />
+      </div>
+      <div class="field">
+        <label>Are you coming?</label>
+        <div class="toggle-group">
+          <button class="toggle-btn yes active" onclick="this.classList.add('active'); this.nextElementSibling.classList.remove('active')">✓ Yes, I'll be there!</button>
+          <button class="toggle-btn no" onclick="this.classList.add('active'); this.previousElementSibling.classList.remove('active')">✗ Can't make it</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Number of guests (including yourself)</label>
+        <input type="number" placeholder="2" min="1" max="10" />
+      </div>
+      <button class="btn">Send my RSVP →</button>
+    </div>
+  </div>
+
+  <p class="footer reveal d6">Made with RSVPly ✦</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RSVPly — Dino Theme Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #4a9c6f;
+  --green-dark: #2d7a50;
+  --green-light: #e8f5ee;
+  --accent: #f4a235;
+  --pink: #f06292;
+  --text: #2c2c2c;
+  --muted: #888;
+  --border: #e8e4de;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #d4edda;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 1rem 5rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Animated background particles ── */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+}
+
+/* ── Phone card ── */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.14), 0 4px 16px rgba(0,0,0,0.08);
+  animation: cardIn 0.6s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(160deg, #3d8b60 0%, #2a6e45 100%);
+  padding: 2rem 1.5rem 0;
+  text-align: center;
+  position: relative;
+}
+
+.dino-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+/* SVG dino character */
+.dino-char {
+  animation: dinoFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+}
+
+@keyframes dinoFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-10px) rotate(2deg); }
+}
+
+.invited-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.85);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* Wave divider */
+.wave {
+  display: block;
+  width: 100%;
+  margin-bottom: -2px;
+}
+
+/* ── Body ── */
+.body {
+  padding: 1.25rem 1.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Detail chips */
+.chips-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.chip {
+  background: var(--green-light);
+  border: 1.5px solid rgba(74,156,111,0.2);
+  border-radius: 16px;
+  padding: 0.9rem 0.85rem;
+  text-align: center;
+  animation: fadeUp 0.5s cubic-bezier(.22,1,.36,1) both;
+}
+
+.chip.full { grid-column: 1 / -1; }
+
+.chip-emoji { font-size: 1.4rem; margin-bottom: 0.25rem; display: block; }
+.chip-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green-dark);
+  margin-bottom: 0.15rem;
+}
+.chip-value {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Message */
+.message-box {
+  background: #fffbf0;
+  border: 1.5px dashed #f4c87a;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #555;
+  animation: fadeUp 0.5s 0.2s cubic-bezier(.22,1,.36,1) both;
+}
+
+.message-box .hi { color: var(--green-dark); font-weight: 800; }
+.message-box .em { color: var(--accent); font-weight: 800; }
+
+/* RSVP section */
+.rsvp-section {
+  animation: fadeUp 0.5s 0.35s cubic-bezier(.22,1,.36,1) both;
+}
+
+.rsvp-title {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.9rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.65rem; }
+
+.field label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+input[type="text"], input[type="email"] {
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  background: #fafaf8;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input::placeholder { color: #ccc; font-weight: 500; }
+input:focus { border-color: var(--green); background: #fff; }
+
+/* Yes/No toggle */
+.attend-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.attend-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.attend-btn {
+  padding: 0.75rem 0.5rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: #fafaf8;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.attend-btn.yes-btn { border-color: #c8e6d4; color: var(--green-dark); }
+.attend-btn.no-btn  { border-color: #ffd6d6; color: #c0392b; }
+
+.attend-btn.selected.yes-btn { background: var(--green); border-color: var(--green); color: #fff; }
+.attend-btn.selected.no-btn  { background: #e74c3c; border-color: #e74c3c; color: #fff; }
+
+.attend-btn:hover { transform: scale(1.02); }
+
+/* Submit */
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 16px rgba(42,110,69,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(42,110,69,0.45); }
+.submit-btn:active { transform: translateY(0); }
+
+/* Footer */
+.card-footer {
+  background: var(--green-dark);
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.card-footer a { color: rgba(255,255,255,0.9); text-decoration: none; }
+
+/* ── Selected state toggle ── */
+</style>
+</head>
+<body>
+
+<!-- Floating background particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Phone card -->
+<div class="card">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="dino-wrap">
+      <svg class="dino-char" width="110" height="120" viewBox="0 0 110 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="55" cy="80" rx="28" ry="32" fill="#5cb87a"/>
+        <!-- Belly -->
+        <ellipse cx="55" cy="85" rx="18" ry="22" fill="#a8e6bb"/>
+        <!-- Neck -->
+        <rect x="44" y="46" width="22" height="24" rx="8" fill="#5cb87a"/>
+        <!-- Head -->
+        <ellipse cx="55" cy="38" rx="24" ry="20" fill="#5cb87a"/>
+        <!-- Eye left -->
+        <circle cx="46" cy="34" r="5" fill="white"/>
+        <circle cx="47" cy="34" r="2.5" fill="#2c2c2c"/>
+        <circle cx="48" cy="32.5" r="1" fill="white"/>
+        <!-- Eye right -->
+        <circle cx="64" cy="34" r="5" fill="white"/>
+        <circle cx="65" cy="34" r="2.5" fill="#2c2c2c"/>
+        <circle cx="66" cy="32.5" r="1" fill="white"/>
+        <!-- Nostrils -->
+        <circle cx="51" cy="41" r="1.5" fill="#3d8b60" opacity="0.6"/>
+        <circle cx="59" cy="41" r="1.5" fill="#3d8b60" opacity="0.6"/>
+        <!-- Smile -->
+        <path d="M46 45 Q55 51 64 45" stroke="#2d7a50" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Spikes on back -->
+        <polygon points="27,62 22,48 32,58" fill="#f4a235"/>
+        <polygon points="27,74 20,62 30,70" fill="#f4a235"/>
+        <polygon points="28,86 21,74 31,82" fill="#f4a235"/>
+        <!-- Arms -->
+        <ellipse cx="30" cy="76" rx="8" ry="6" rx="8" ry="5" transform="rotate(-20 30 76)" fill="#5cb87a"/>
+        <ellipse cx="80" cy="76" rx="8" ry="5" transform="rotate(20 80 76)" fill="#5cb87a"/>
+        <!-- Legs -->
+        <rect x="37" y="105" width="14" height="12" rx="6" fill="#5cb87a"/>
+        <rect x="59" y="105" width="14" height="12" rx="6" fill="#5cb87a"/>
+        <!-- Party hat -->
+        <polygon points="55,4 42,28 68,28" fill="#f06292"/>
+        <polygon points="55,4 42,28 68,28" fill="url(#hatStripes)" opacity="0.4"/>
+        <ellipse cx="55" cy="28" rx="13" ry="4" fill="#f48fb1"/>
+        <circle cx="55" cy="4" r="3" fill="#f4a235"/>
+        <defs>
+          <pattern id="hatStripes" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="3" height="6" fill="#fff"/>
+          </pattern>
+        </defs>
+      </svg>
+    </div>
+
+    <p class="invited-label">🦕 You're Invited To 🦕</p>
+    <h1>Liam's Dino<br>Birthday Party!</h1>
+    <p class="subtitle">Liam is turning 5! ROAR! 🦖</p>
+
+    <!-- Wave -->
+    <svg class="wave" viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C80,40 160,0 240,20 C320,40 360,10 400,20 L400,40 L0,40 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <!-- Detail chips -->
+    <div class="chips-grid">
+      <div class="chip">
+        <span class="chip-emoji">📅</span>
+        <div class="chip-label">When</div>
+        <div class="chip-value">Aug 10, 2025</div>
+      </div>
+      <div class="chip">
+        <span class="chip-emoji">⏰</span>
+        <div class="chip-label">Time</div>
+        <div class="chip-value">2:00 – 5:00 PM</div>
+      </div>
+      <div class="chip full">
+        <span class="chip-emoji">🏡</span>
+        <div class="chip-label">Where</div>
+        <div class="chip-value">Sunridge Park, Pavilion B</div>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div class="message-box">
+      Grab your <span class="em">dino gear</span> because we're stomping into <span class="hi">Liam's 5th birthday</span>! 🦕<br><br>
+      We'll have <span class="em">dino egg hunts</span>, a <span class="hi">roar-some cake</span>, and games that'll make even T-Rex smile. 🎂
+    </div>
+
+    <!-- RSVP -->
+    <div class="rsvp-section">
+      <div class="rsvp-title">🦕 Will You Join the Herd? 🦕</div>
+
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Triceratops Tim 🦕" />
+      </div>
+
+      <div class="field">
+        <label>Email (we'll send a reminder)</label>
+        <input type="email" placeholder="tim@dino.com" />
+      </div>
+
+      <p class="attend-label">Can You Make It?</p>
+      <div class="attend-btns">
+        <button class="attend-btn yes-btn selected" onclick="select(this, '.yes-btn', '.no-btn')">🦕 ROAR, YES!</button>
+        <button class="attend-btn no-btn" onclick="select(this, '.no-btn', '.yes-btn')">😢 Sorry, can't!</button>
+      </div>
+
+      <button class="submit-btn">🦖 Send My RSVP! Roar!</button>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    Made with ♥ by <a href="#">RSVPly</a> · Powered by Claude
+  </div>
+</div>
+
+<script>
+// Toggle buttons
+function select(btn, activeClass, inactiveClass) {
+  document.querySelectorAll(activeClass).forEach(b => b.classList.add('selected'))
+  document.querySelectorAll(inactiveClass).forEach(b => b.classList.remove('selected'))
+}
+
+// Generate background particles
+const colors = ['#5cb87a','#f4a235','#f06292','#a8e6bb','#2d7a50','#fff','#f4c87a']
+const container = document.getElementById('particles')
+for (let i = 0; i < 22; i++) {
+  const el = document.createElement('div')
+  el.className = 'particle'
+  const size = Math.random() * 18 + 6
+  const color = colors[Math.floor(Math.random() * colors.length)]
+  const left = Math.random() * 100
+  const dur = Math.random() * 12 + 10
+  const delay = Math.random() * 15
+  Object.assign(el.style, {
+    width: size + 'px', height: size + 'px',
+    background: color,
+    left: left + '%',
+    bottom: '-20px',
+    animationDuration: dur + 's',
+    animationDelay: delay + 's',
+    opacity: '0',
+  })
+  container.appendChild(el)
+}
+</script>
+</body>
+</html>
