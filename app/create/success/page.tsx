@@ -1,7 +1,9 @@
 // app/create/success/page.tsx
+// Design system: Playfair Display + DM Sans · stone/amber · #F9F8F6 bg
+
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { LayoutDashboard } from 'lucide-react'
+import { LayoutDashboard, ExternalLink } from 'lucide-react'
 import { createServiceClient } from '@/lib/supabase/server'
 import { SharePanel } from '@/components/share/SharePanel'
 import { getTheme } from '@/lib/themeConfig'
@@ -33,126 +35,152 @@ export default async function SuccessPage({ searchParams }: Props) {
   return (
     <main
       style={{
-        background: 'linear-gradient(180deg, #fff5f9 0%, #ffffff 60%)',
+        background: '#F9F8F6',
         minHeight: '100vh',
-        fontFamily: "'Nunito', sans-serif",
+        fontFamily: "'DM Sans', sans-serif",
       }}
     >
-      {/* Header */}
-      <header className="px-6 py-4 flex items-center justify-between max-w-6xl mx-auto">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="text-2xl">🎉</span>
-          <span
-            className="font-extrabold text-xl"
-            style={{ fontFamily: "'Fredoka', sans-serif", color: '#DB2777' }}
+      {/* ── NAV ── */}
+      <header
+        style={{
+          background: 'rgba(255,255,255,0.95)',
+          backdropFilter: 'blur(16px)',
+          borderBottom: '1px solid #EDE9E3',
+          position: 'sticky',
+          top: 0,
+          zIndex: 50,
+        }}
+      >
+        <div className="px-6 py-4 flex items-center justify-between max-w-6xl mx-auto">
+          <Link
+            href="/"
+            style={{
+              fontFamily: "'Playfair Display', serif",
+              fontWeight: 700,
+              fontSize: '1.2rem',
+              color: '#1C1917',
+              letterSpacing: '-0.01em',
+              textDecoration: 'none',
+            }}
           >
             Pixvite
-          </span>
-        </Link>
-        <Link
-          href={dashboardUrl(party.id)}
-          className="flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-full transition-all hover:scale-105"
-          style={{
-            background: 'linear-gradient(135deg, #DB2777, #8B5CF6)',
-            color: '#fff',
-            fontFamily: "'Nunito', sans-serif",
-            boxShadow: '0 4px 14px rgba(219,39,119,0.3)',
-          }}
-        >
-          <LayoutDashboard className="w-4 h-4" />
-          Dashboard
-        </Link>
+          </Link>
+          <Link
+            href={dashboardUrl(party.id)}
+            className="flex items-center gap-2 hover:scale-[1.02] transition-transform"
+            style={{
+              background: '#1C1917',
+              color: '#fff',
+              borderRadius: 8,
+              padding: '8px 18px',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+              letterSpacing: '0.01em',
+            }}
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            Dashboard
+          </Link>
+        </div>
       </header>
 
-      {/* Success banner */}
-      <div className="text-center pt-6 pb-4 px-6">
-        <div className="flex justify-center mb-3">
+      {/* ── SUCCESS BANNER ── */}
+      <div className="text-center pt-10 pb-6 px-6">
+        {/* Amber check badge */}
+        <div className="flex justify-center mb-4">
           <div
             style={{
-              background: 'linear-gradient(135deg, #fdf2f8, #fff0f9)',
-              border: '3px solid rgba(244,114,182,0.25)',
+              background: '#FFFBEB',
+              border: '2px solid #FDE68A',
               borderRadius: '50%',
-              width: 64,
-              height: 64,
+              width: 68,
+              height: 68,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '2rem',
-              boxShadow: '0 6px 20px rgba(219,39,119,0.15)',
+              fontSize: '2.2rem',
+              boxShadow: '0 4px 16px rgba(180,83,9,0.12)',
             }}
           >
             🎉
           </div>
         </div>
-        <h1
-          className="font-extrabold"
+
+        <p
           style={{
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: 'clamp(1.8rem, 5vw, 2.6rem)',
-            background: 'linear-gradient(135deg, #DB2777, #8B5CF6)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-            lineHeight: 1.2,
+            fontSize: '0.68rem',
+            fontWeight: 700,
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: '#B45309',
+            marginBottom: 10,
+          }}
+        >
+          All done
+        </p>
+        <h1
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontWeight: 700,
+            fontSize: 'clamp(1.8rem, 5vw, 2.8rem)',
+            color: '#1C1917',
+            letterSpacing: '-0.02em',
+            lineHeight: 1.1,
+            marginBottom: 10,
           }}
         >
           Your invite is ready!
         </h1>
-        <p className="mt-2 text-base" style={{ color: '#64748b' }}>
+        <p style={{ color: '#78716C', fontSize: '1rem', maxWidth: 440, margin: '0 auto' }}>
           Here&apos;s exactly what your guests will see when they open the link.
         </p>
       </div>
 
-      {/* Two-column layout: preview + actions */}
-      <div className="max-w-6xl mx-auto px-4 pb-20 flex flex-col lg:flex-row gap-8 items-start mt-4">
+      {/* ── TWO-COLUMN LAYOUT ── */}
+      <div className="max-w-6xl mx-auto px-4 pb-24 flex flex-col lg:flex-row gap-8 items-start mt-6">
 
-        {/* LEFT — Invite preview in a phone frame */}
-        <div className="w-full lg:w-[420px] flex-shrink-0 flex flex-col items-center">
+        {/* LEFT — Phone preview */}
+        <div className="w-full lg:w-[400px] flex-shrink-0 flex flex-col items-center">
           {/* Phone shell */}
           <div
             style={{
-              width: 340,
-              borderRadius: 40,
-              background: '#1e293b',
-              padding: '14px 10px',
-              boxShadow:
-                '0 30px 60px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.1)',
-              position: 'relative',
+              width: 320,
+              borderRadius: 36,
+              background: '#1C1917',
+              padding: '12px 8px',
+              boxShadow: '0 32px 64px rgba(0,0,0,0.28), inset 0 2px 4px rgba(255,255,255,0.08)',
             }}
           >
             {/* Notch */}
             <div
               style={{
-                width: 90,
-                height: 20,
-                background: '#1e293b',
-                borderRadius: '0 0 14px 14px',
+                width: 80,
+                height: 18,
+                background: '#1C1917',
+                borderRadius: '0 0 12px 12px',
                 margin: '0 auto 8px',
-                position: 'relative',
-                zIndex: 2,
               }}
             />
             {/* Screen */}
             <div
               style={{
-                borderRadius: 28,
+                borderRadius: 26,
                 overflow: 'hidden',
-                height: 560,
+                height: 540,
                 position: 'relative',
                 background: theme?.colors.background || '#fff',
               }}
             >
-              {/* Scrollable invite content */}
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
                   overflowY: 'auto',
                   scrollbarWidth: 'none',
-                  // Scale content to fit phone width (320px screen / real content ~390px)
                   transform: 'scale(0.82)',
                   transformOrigin: 'top left',
-                  width: '122%', // compensate for scale
+                  width: '122%',
                 }}
               >
                 <InviteRenderer party={party as Party} />
@@ -161,54 +189,54 @@ export default async function SuccessPage({ searchParams }: Props) {
             {/* Home bar */}
             <div
               style={{
-                width: 100,
+                width: 90,
                 height: 4,
-                background: 'rgba(255,255,255,0.3)',
+                background: 'rgba(255,255,255,0.25)',
                 borderRadius: 2,
                 margin: '10px auto 0',
               }}
             />
           </div>
 
-          {/* "See full invite" link below phone */}
           <a
             href={inviteUrl(party.id)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 text-sm font-bold flex items-center gap-1 transition-all hover:underline"
-            style={{ color: '#DB2777' }}
+            className="mt-4 flex items-center gap-1.5 text-sm font-semibold hover:underline"
+            style={{ color: '#B45309', textDecoration: 'none' }}
           >
-            Open full invite ↗
+            <ExternalLink className="w-3.5 h-3.5" />
+            Open full invite
           </a>
         </div>
 
-        {/* RIGHT — Share actions */}
+        {/* RIGHT — Actions */}
         <div className="flex-1 w-full flex flex-col gap-4">
 
           {/* Party recap */}
           <div
             className="p-5"
             style={{
-              background: theme?.colors.cardBg || '#fff',
-              borderRadius: 24,
-              border: '3px solid rgba(244,114,182,0.18)',
-              boxShadow:
-                'inset -3px -3px 10px rgba(0,0,0,0.05), inset 1px 1px 6px rgba(255,255,255,0.9), 0 8px 28px rgba(219,39,119,0.12)',
+              background: '#FFFFFF',
+              borderRadius: 14,
+              border: '1px solid #EDE9E3',
+              boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
             }}
           >
-            <div className="flex items-center gap-3">
-              <span className="text-4xl">{theme?.emoji || '🎉'}</span>
+            <div className="flex items-center gap-4">
+              <span style={{ fontSize: '2.6rem' }}>{theme?.emoji || '🎉'}</span>
               <div>
                 <div
-                  className="font-extrabold text-lg"
                   style={{
-                    fontFamily: "'Fredoka', sans-serif",
-                    color: theme?.colors.text || '#1e293b',
+                    fontFamily: "'Playfair Display', serif",
+                    fontWeight: 700,
+                    fontSize: '1.1rem',
+                    color: '#1C1917',
                   }}
                 >
                   {party.child_name}&apos;s {theme?.name || 'Birthday'} Party
                 </div>
-                <div className="text-sm mt-0.5" style={{ color: '#64748b' }}>
+                <div style={{ fontSize: '0.87rem', color: '#78716C', marginTop: 3 }}>
                   {formatPartyDate(party.date)} · {party.time} · {party.location}
                 </div>
               </div>
@@ -219,20 +247,18 @@ export default async function SuccessPage({ searchParams }: Props) {
           <div
             className="p-5"
             style={{
-              background: '#fff',
-              borderRadius: 24,
-              border: '3px solid rgba(244,114,182,0.18)',
-              boxShadow:
-                'inset -3px -3px 10px rgba(0,0,0,0.05), inset 1px 1px 6px rgba(255,255,255,0.9), 0 8px 28px rgba(219,39,119,0.12)',
+              background: '#FFFFFF',
+              borderRadius: 14,
+              border: '1px solid #EDE9E3',
+              boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
             }}
           >
             <h2
-              className="font-bold text-lg mb-1"
-              style={{ fontFamily: "'Fredoka', sans-serif", color: '#1e293b' }}
+              style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#1C1917', marginBottom: 4 }}
             >
               Share with your guests
             </h2>
-            <p className="text-sm mb-5" style={{ color: '#94a3b8' }}>
+            <p style={{ fontSize: '0.87rem', color: '#78716C', marginBottom: 20 }}>
               Tap WhatsApp to send straight to your guests.
             </p>
             <SharePanel
@@ -246,41 +272,39 @@ export default async function SuccessPage({ searchParams }: Props) {
           {/* Dashboard CTA */}
           <Link
             href={dashboardUrl(party.id)}
-            className="p-5 flex items-center gap-4 transition-all hover:scale-[1.02]"
+            className="p-5 flex items-center gap-4 transition-all hover:shadow-md hover:scale-[1.01]"
             style={{
-              background: 'linear-gradient(135deg, #faf5ff, #f0f9ff)',
-              borderRadius: 20,
-              border: '3px solid rgba(139,92,246,0.18)',
-              boxShadow: '0 4px 16px rgba(139,92,246,0.1)',
+              background: '#FFFBEB',
+              borderRadius: 14,
+              border: '1.5px solid #FDE68A',
+              textDecoration: 'none',
             }}
           >
             <div
               style={{
-                background: 'linear-gradient(135deg, #8B5CF6, #6366f1)',
-                borderRadius: 14,
+                background: '#B45309',
+                borderRadius: 12,
                 width: 48,
                 height: 48,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
-                boxShadow: '0 4px 12px rgba(139,92,246,0.3)',
+                boxShadow: '0 4px 14px rgba(180,83,9,0.3)',
               }}
             >
               <LayoutDashboard className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div
-                className="font-bold"
-                style={{ fontFamily: "'Fredoka', sans-serif", color: '#1e293b' }}
-              >
+              <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1rem', color: '#1C1917' }}>
                 Go to your dashboard →
               </div>
-              <div className="text-sm" style={{ color: '#64748b' }}>
+              <div style={{ fontSize: '0.85rem', color: '#78716C', marginTop: 2 }}>
                 Track RSVPs, manage photos &amp; more
               </div>
             </div>
           </Link>
+
         </div>
       </div>
     </main>

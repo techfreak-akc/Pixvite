@@ -1,5 +1,10 @@
 'use client'
 
+// Design system — matches landing page
+// Fonts: Playfair Display (headings) · DM Sans (body)
+// Colors: stone-900 #1C1917 · amber #B45309 · muted #78716C · border #EDE9E3
+// Surfaces: white #FFFFFF · warm off-white #F9F8F6
+
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Sparkles, Check } from 'lucide-react'
@@ -13,12 +18,10 @@ import {
   type PartyDetails,
   type HostDetails,
 } from '@/components/create/PartyDetailsForm'
-import { Button } from '@/components/ui/Button'
 import { THEMES, getTheme } from '@/lib/themeConfig'
 import { FREE_THEMES, PLANS, type LayoutType, type PlanType } from '@/types'
-import { cn, isEmail, formatPartyDate } from '@/lib/utils'
+import { isEmail, formatPartyDate } from '@/lib/utils'
 
-// Plan is step 0 now — steps are Plan, Theme, Layout, Party, Host
 const STEPS = ['Plan', 'Theme', 'Layout', 'Party', 'Host']
 
 function CreateInner() {
@@ -30,22 +33,14 @@ function CreateInner() {
   const [themeId, setThemeId] = useState<string>(THEMES[0].id)
   const [layout, setLayout] = useState<LayoutType>('cinematic')
   const [details, setDetails] = useState<PartyDetails>({
-    childName: '',
-    age: '',
-    date: '',
-    time: '',
-    location: '',
-    message: '',
+    childName: '', age: '', date: '', time: '', location: '', message: '',
   })
   const [host, setHost] = useState<HostDetails>({
-    hostName: '',
-    hostEmail: '',
-    hostPhone: '',
+    hostName: '', hostEmail: '', hostPhone: '',
   })
 
   const theme = useMemo(() => getTheme(themeId), [themeId])
 
-  // When plan changes to free, reset to a free theme/layout if needed
   function handlePlanChange(p: PlanType) {
     setPlan(p)
     if (p === 'free') {
@@ -77,15 +72,11 @@ function CreateInner() {
     if (step === 4 && !hostValid) { toast.push('Please add your name and a valid email', 'error'); return }
     setStep((s) => Math.min(STEPS.length - 1, s + 1))
   }
-
-  function prev() {
-    setStep((s) => Math.max(0, s - 1))
-  }
+  function prev() { setStep((s) => Math.max(0, s - 1)) }
 
   async function submit() {
     if (!partyValid || !hostValid) { toast.push('Please complete all required fields', 'error'); return }
     setSubmitting(true)
-
     try {
       const createRes = await fetch('/api/create-party', {
         method: 'POST',
@@ -93,44 +84,30 @@ function CreateInner() {
         body: JSON.stringify({ ...details, ...host, theme: themeId, layout, plan }),
       })
       const createBody = await createRes.json()
-
       if (!createRes.ok) {
         if (createBody.error === 'free_limit_reached') {
           toast.push('You\'ve already used your free invite. Upgrade to Party or Premium to create more.', 'error')
         } else {
           toast.push(createBody.error || 'Could not save party', 'error')
         }
-        setSubmitting(false)
-        return
+        setSubmitting(false); return
       }
-
       const partyId = createBody.partyId as string
-
-      // Free plan — skip Stripe, go straight to success
-      if (plan === 'free') {
-        window.location.href = `/create/success?partyId=${partyId}`
-        return
-      }
-
-      // Paid plan — create Stripe checkout
+      if (plan === 'free') { window.location.href = `/create/success?partyId=${partyId}`; return }
       const checkoutRes = await fetch('/api/stripe/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ partyId, plan }),
       })
       const checkoutBody = await checkoutRes.json()
-
       if (!checkoutRes.ok || !checkoutBody.url) {
         if (process.env.NODE_ENV !== 'production') {
           toast.push('Stripe not configured — skipping checkout (dev mode).', 'info')
-          window.location.href = `/create/success?partyId=${partyId}`
-          return
+          window.location.href = `/create/success?partyId=${partyId}`; return
         }
         toast.push(checkoutBody.error || 'Stripe error', 'error')
-        setSubmitting(false)
-        return
+        setSubmitting(false); return
       }
-
       window.location.href = checkoutBody.url
     } catch (err) {
       console.error(err)
@@ -140,46 +117,74 @@ function CreateInner() {
   }
 
   const submitLabel = plan === 'free'
-    ? 'Create free invite 🎉'
-    : `Pay & create invite — $${PLANS[plan].price.toFixed(2)}`
+    ? 'Create free invite'
+    : `Pay & create — $${PLANS[plan].price.toFixed(2)}`
 
   return (
-    <main style={{ background: 'linear-gradient(180deg, #fff5f9 0%, #ffffff 60%)', minHeight: '100vh', fontFamily: "'Nunito', sans-serif" }}>
-      <header className="px-6 py-5 flex items-center justify-between max-w-5xl mx-auto">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="text-2xl">🎉</span>
-          <span
-            className="font-extrabold text-xl"
-            style={{ fontFamily: "'Fredoka', sans-serif", color: '#DB2777' }}
-          >
-            Pixvite
-          </span>
-        </Link>
-        <span
-          className="text-sm font-bold px-4 py-1.5 rounded-full"
+    <main style={{ background: '#F9F8F6', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
+
+      {/* ── NAV ── */}
+      <header
+        className="sticky top-0 z-50 px-6 py-4 flex items-center justify-between max-w-5xl mx-auto"
+        style={{
+          background: 'rgba(255,255,255,0.95)',
+          backdropFilter: 'blur(16px)',
+          borderBottom: '1px solid #EDE9E3',
+        }}
+      >
+        <Link
+          href="/"
           style={{
-            fontFamily: "'Nunito', sans-serif",
-            color: '#DB2777',
-            background: '#fdf2f8',
-            border: '2px solid rgba(244,114,182,0.25)',
-            boxShadow: '0 2px 8px rgba(219,39,119,0.08)',
+            fontFamily: "'Playfair Display', serif",
+            fontWeight: 700,
+            fontSize: '1.2rem',
+            color: '#1C1917',
+            letterSpacing: '-0.01em',
+            textDecoration: 'none',
           }}
         >
-          Step {step + 1} / {STEPS.length}
-        </span>
+          Pixvite
+        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#A8A29E' }}>
+            Step {step + 1} of {STEPS.length}
+          </span>
+          <div
+            style={{
+              width: 80,
+              height: 4,
+              background: '#EDE9E3',
+              borderRadius: 2,
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                height: '100%',
+                width: `${((step + 1) / STEPS.length) * 100}%`,
+                background: '#B45309',
+                borderRadius: 2,
+                transition: 'width 300ms ease',
+              }}
+            />
+          </div>
+        </div>
       </header>
 
-      <div className="max-w-3xl mx-auto px-6 pb-10">
+      <div className="max-w-3xl mx-auto px-6 py-8 pb-16">
+
+        {/* Step dots */}
         <div className="mb-8">
           <StepIndicator steps={STEPS} current={step} />
         </div>
 
+        {/* Card */}
         <div
           style={{
-            background: '#fff',
-            borderRadius: 24,
-            border: '3px solid rgba(244,114,182,0.18)',
-            boxShadow: 'inset -3px -3px 10px rgba(0,0,0,0.05), inset 1px 1px 6px rgba(255,255,255,0.9), 0 8px 28px rgba(219,39,119,0.12)',
+            background: '#FFFFFF',
+            borderRadius: 16,
+            border: '1px solid #EDE9E3',
+            boxShadow: '0 4px 24px rgba(0,0,0,0.07)',
             padding: '2rem',
           }}
         >
@@ -228,39 +233,42 @@ function CreateInner() {
             </Section>
           )}
 
+          {/* Navigation buttons */}
           <div
             className="flex items-center justify-between gap-3 mt-8 pt-6"
-            style={{ borderTop: '2px solid rgba(244,114,182,0.12)' }}
+            style={{ borderTop: '1px solid #EDE9E3' }}
           >
             <button
               onClick={prev}
               disabled={step === 0 || submitting}
-              className="flex items-center gap-2 font-bold transition-all disabled:opacity-40"
+              className="flex items-center gap-2 font-semibold transition-all disabled:opacity-40"
               style={{
-                fontFamily: "'Nunito', sans-serif",
-                background: '#fff',
-                borderRadius: 9999,
-                border: '3px solid rgba(244,114,182,0.3)',
-                boxShadow: '0 4px 16px rgba(219,39,119,0.08)',
-                padding: '0.55rem 1.4rem',
-                color: '#DB2777',
+                fontFamily: "'DM Sans', sans-serif",
+                background: '#FFFFFF',
+                borderRadius: 8,
+                border: '1.5px solid #EDE9E3',
+                padding: '0.6rem 1.4rem',
+                color: '#1C1917',
+                fontSize: '0.9rem',
                 cursor: step === 0 || submitting ? 'not-allowed' : 'pointer',
               }}
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
+
             {step < STEPS.length - 1 ? (
               <button
                 onClick={next}
                 disabled={submitting}
-                className="flex items-center gap-2 font-bold text-white transition-all"
+                className="flex items-center gap-2 font-semibold text-white transition-all hover:scale-[1.02] active:scale-95"
                 style={{
-                  fontFamily: "'Nunito', sans-serif",
-                  background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
-                  borderRadius: 9999,
-                  border: '3px solid rgba(255,255,255,0.3)',
-                  boxShadow: 'inset -2px -3px 8px rgba(0,0,0,0.15), 0 6px 20px rgba(219,39,119,0.4)',
-                  padding: '0.55rem 1.6rem',
+                  fontFamily: "'DM Sans', sans-serif",
+                  background: '#B45309',
+                  borderRadius: 8,
+                  border: 'none',
+                  boxShadow: '0 4px 18px rgba(180,83,9,0.28)',
+                  padding: '0.6rem 1.6rem',
+                  fontSize: '0.9rem',
                   cursor: submitting ? 'not-allowed' : 'pointer',
                 }}
               >
@@ -270,15 +278,15 @@ function CreateInner() {
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="flex items-center gap-2 font-bold text-white transition-all"
+                className="flex items-center gap-2 font-semibold text-white transition-all hover:scale-[1.02] active:scale-95"
                 style={{
-                  fontFamily: "'Nunito', sans-serif",
-                  background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
-                  borderRadius: 9999,
-                  border: '3px solid rgba(255,255,255,0.3)',
-                  boxShadow: 'inset -2px -3px 8px rgba(0,0,0,0.15), 0 6px 20px rgba(219,39,119,0.4)',
+                  fontFamily: "'DM Sans', sans-serif",
+                  background: '#B45309',
+                  borderRadius: 8,
+                  border: 'none',
+                  boxShadow: '0 6px 24px rgba(180,83,9,0.35)',
                   padding: '0.65rem 1.8rem',
-                  fontSize: '1rem',
+                  fontSize: '0.95rem',
                   cursor: submitting ? 'not-allowed' : 'pointer',
                   opacity: submitting ? 0.7 : 1,
                 }}
@@ -294,25 +302,25 @@ function CreateInner() {
   )
 }
 
+/* ── Sub-components ─────────────────────────────────────────── */
+
 function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <div>
       <h1
         style={{
-          fontFamily: "'Fredoka', sans-serif",
-          fontSize: 'clamp(1.4rem, 4vw, 2rem)',
-          color: '#1e293b',
+          fontFamily: "'Playfair Display', serif",
+          fontSize: 'clamp(1.4rem, 4vw, 1.9rem)',
+          color: '#1C1917',
           fontWeight: 700,
           lineHeight: 1.2,
+          letterSpacing: '-0.015em',
         }}
       >
         {title}
       </h1>
       {subtitle && (
-        <p
-          className="mt-1"
-          style={{ fontFamily: "'Nunito', sans-serif", color: '#64748b' }}
-        >
+        <p className="mt-1.5" style={{ color: '#78716C', fontSize: '0.95rem', fontFamily: "'DM Sans', sans-serif" }}>
           {subtitle}
         </p>
       )}
@@ -322,32 +330,32 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
 }
 
 function PlanPicker({ value, onChange }: { value: PlanType; onChange: (p: PlanType) => void }) {
-  const plans: { id: PlanType; label: string; price: string; badge?: string; features: string[]; cta: string; note?: string; color: string }[] = [
+  const plans: {
+    id: PlanType; label: string; price: string; badge?: string
+    features: string[]; cta: string; note?: string
+  }[] = [
     {
       id: 'free',
-      label: 'Try Free',
+      label: 'Free',
       price: '$0',
       features: ['3 themes (Dino, Rainbow, 1st Birthday)', 'Cinematic layout only', 'Up to 20 RSVPs', '7-day dashboard', 'Pixvite watermark'],
       cta: 'Start Free',
       note: 'No credit card needed',
-      color: 'slate',
     },
     {
       id: 'party',
-      label: 'Party 🎉',
+      label: 'Party',
       price: '$9.99',
       badge: 'Most Popular',
       features: ['All 30 themes', 'All 3 layouts', 'Unlimited RSVPs', 'Guest photo uploads + download', '30-day dashboard'],
       cta: 'Choose Party',
-      color: 'pink',
     },
     {
       id: 'premium',
-      label: 'Premium ⭐',
+      label: 'Premium',
       price: '$19.99',
       features: ['Everything in Party', 'Live TV photo wall', 'Unlimited photos', 'Dashboard forever'],
-      cta: 'Choose Premium',
-      color: 'violet',
+      cta: 'Go Premium',
     },
   ]
 
@@ -355,131 +363,61 @@ function PlanPicker({ value, onChange }: { value: PlanType; onChange: (p: PlanTy
     <div className="grid sm:grid-cols-3 gap-4">
       {plans.map((p) => {
         const selected = value === p.id
-
-        const cardStyle: React.CSSProperties = selected
-          ? p.color === 'pink'
-            ? {
-                borderRadius: 20,
-                border: '3px solid #ec4899',
-                boxShadow: '0 0 0 4px rgba(236,72,153,0.12), 0 8px 24px rgba(219,39,119,0.15)',
-                background: '#fff',
-              }
-            : p.color === 'violet'
-            ? {
-                borderRadius: 20,
-                border: '3px solid #8b5cf6',
-                boxShadow: '0 0 0 4px rgba(139,92,246,0.12), 0 8px 24px rgba(139,92,246,0.15)',
-                background: '#fff',
-              }
-            : {
-                borderRadius: 20,
-                border: '3px solid #64748b',
-                boxShadow: '0 0 0 4px rgba(100,116,139,0.1), 0 8px 24px rgba(0,0,0,0.08)',
-                background: '#fff',
-              }
-          : {
-              borderRadius: 20,
-              border: '2px solid rgba(244,114,182,0.15)',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.04)',
-              background: '#fff',
-            }
-
-        const ctaStyle: React.CSSProperties = selected
-          ? p.color === 'pink'
-            ? {
-                background: 'linear-gradient(135deg, #ec4899, #db2777)',
-                color: '#fff',
-                borderRadius: 12,
-                padding: '0.6rem',
-                fontWeight: 700,
-                fontSize: '0.875rem',
-                border: 'none',
-                boxShadow: '0 4px 12px rgba(219,39,119,0.3)',
-              }
-            : p.color === 'violet'
-            ? {
-                background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
-                color: '#fff',
-                borderRadius: 12,
-                padding: '0.6rem',
-                fontWeight: 700,
-                fontSize: '0.875rem',
-                border: 'none',
-                boxShadow: '0 4px 12px rgba(139,92,246,0.3)',
-              }
-            : {
-                background: '#1e293b',
-                color: '#fff',
-                borderRadius: 12,
-                padding: '0.6rem',
-                fontWeight: 700,
-                fontSize: '0.875rem',
-                border: 'none',
-              }
-          : {
-              background: '#f1f5f9',
-              color: '#64748b',
-              borderRadius: 12,
-              padding: '0.6rem',
-              fontWeight: 700,
-              fontSize: '0.875rem',
-              border: 'none',
-            }
-
         return (
           <button
             key={p.id}
             type="button"
             onClick={() => onChange(p.id)}
-            className="relative p-5 text-left flex flex-col transition-all"
-            style={cardStyle}
+            className="relative p-5 text-left flex flex-col transition-all hover:shadow-md"
+            style={{
+              borderRadius: 12,
+              border: selected ? '2px solid #B45309' : '1.5px solid #EDE9E3',
+              background: selected ? '#FFFBEB' : '#FFFFFF',
+              boxShadow: selected
+                ? '0 4px 20px rgba(180,83,9,0.14)'
+                : '0 2px 8px rgba(0,0,0,0.04)',
+              cursor: 'pointer',
+            }}
           >
             {p.badge && (
               <span
-                className="absolute -top-3 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-wider font-bold text-white px-3 py-1 rounded-full whitespace-nowrap"
-                style={{
-                  background: 'linear-gradient(135deg, #ec4899, #db2777)',
-                  boxShadow: '0 4px 12px rgba(219,39,119,0.35)',
-                  fontFamily: "'Nunito', sans-serif",
-                }}
+                className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-widest font-bold text-white px-3 py-1 rounded-full whitespace-nowrap"
+                style={{ background: '#B45309', boxShadow: '0 3px 10px rgba(180,83,9,0.3)' }}
               >
                 {p.badge}
               </span>
             )}
-            <div
-              className="font-bold text-lg"
-              style={{ fontFamily: "'Fredoka', sans-serif", color: '#1e293b' }}
-            >
+
+            <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.05rem', color: '#1C1917', marginBottom: 2 }}>
               {p.label}
             </div>
-            <div
-              className="text-3xl font-extrabold mt-1 mb-3"
-              style={{ fontFamily: "'Fredoka', sans-serif", color: '#1e293b' }}
-            >
+            <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2rem', color: '#1C1917', marginBottom: 12, letterSpacing: '-0.02em' }}>
               {p.price}
             </div>
-            <ul
-              className="space-y-1.5 text-sm flex-1"
-              style={{ fontFamily: "'Nunito', sans-serif", color: '#475569' }}
-            >
+
+            <ul className="space-y-1.5 flex-1" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.85rem', color: '#78716C' }}>
               {p.features.map((f) => (
                 <li key={f} className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
+                  <Check className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: '#B45309' }} />
                   {f}
                 </li>
               ))}
             </ul>
+
             {p.note && (
-              <p
-                className="text-xs mt-3"
-                style={{ fontFamily: "'Nunito', sans-serif", color: '#94a3b8' }}
-              >
+              <p style={{ fontSize: '0.75rem', color: '#A8A29E', marginTop: 10, fontFamily: "'DM Sans', sans-serif" }}>
                 {p.note}
               </p>
             )}
+
             <div
-              className="mt-4 w-full text-center transition-all"
-              style={ctaStyle}
+              className="mt-4 w-full text-center py-2 rounded-lg text-sm font-semibold transition-all"
+              style={{
+                background: selected ? '#B45309' : 'transparent',
+                color: selected ? '#FFFFFF' : '#B45309',
+                border: selected ? 'none' : '1.5px solid #B45309',
+                fontFamily: "'DM Sans', sans-serif",
+              }}
             >
               {selected ? '✓ Selected' : p.cta}
             </div>
@@ -496,35 +434,36 @@ function Summary({ themeName, themeEmoji, layout, plan, childName, age, date, ti
 }) {
   return (
     <div
-      className="mt-6 p-4 text-sm space-y-1"
+      className="mt-6 p-5"
       style={{
-        background: '#fdf2f8',
-        borderRadius: 16,
-        border: '2px solid rgba(244,114,182,0.2)',
-        fontFamily: "'Nunito', sans-serif",
+        background: '#FFFBEB',
+        borderRadius: 12,
+        border: '1.5px solid #FDE68A',
+        fontFamily: "'DM Sans', sans-serif",
       }}
     >
       <div
-        className="font-semibold mb-1"
-        style={{ color: '#DB2777', fontFamily: "'Fredoka', sans-serif", fontSize: '1rem' }}
+        style={{ fontWeight: 700, marginBottom: 10, color: '#B45309', fontFamily: "'Playfair Display', serif", fontSize: '0.95rem' }}
       >
-        Quick recap
+        Order summary
       </div>
-      <Row label="Plan" value={`${PLANS[plan].name} — ${plan === 'free' ? 'Free' : `$${PLANS[plan].price.toFixed(2)}`}`} />
-      <Row label="Theme" value={`${themeEmoji} ${themeName}`} />
-      <Row label="Layout" value={layout} />
-      <Row label="For" value={`${childName || '—'}${age ? `, age ${age}` : ''}`} />
-      <Row label="When" value={date ? `${formatPartyDate(date)}${time ? ` at ${time}` : ''}` : '—'} />
-      <Row label="Where" value={location || '—'} />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+        <Row label="Plan" value={`${PLANS[plan].name} — ${plan === 'free' ? 'Free' : `$${PLANS[plan].price.toFixed(2)}`}`} />
+        <Row label="Theme" value={`${themeEmoji} ${themeName}`} />
+        <Row label="Layout" value={layout} />
+        <Row label="For" value={`${childName || '—'}${age ? `, age ${age}` : ''}`} />
+        <Row label="When" value={date ? `${formatPartyDate(date)}${time ? ` at ${time}` : ''}` : '—'} />
+        <Row label="Where" value={location || '—'} />
+      </div>
     </div>
   )
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex">
-      <span className="w-20" style={{ color: '#94a3b8' }}>{label}</span>
-      <span className="flex-1" style={{ color: '#334155' }}>{value}</span>
+    <div className="flex text-sm">
+      <span className="w-20" style={{ color: '#A8A29E', fontWeight: 500 }}>{label}</span>
+      <span className="flex-1" style={{ color: '#1C1917', fontWeight: 500 }}>{value}</span>
     </div>
   )
 }
