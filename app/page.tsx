@@ -5,6 +5,7 @@
 import Link from 'next/link'
 import { HeroInvitePreview } from '@/components/landing/HeroInvitePreview'
 import { ScrollReveal } from '@/components/landing/ScrollReveal'
+import { CelebrationBackground } from '@/components/landing/CelebrationBackground'
 
 export default function HomePage() {
   return (
@@ -72,96 +73,172 @@ export default function HomePage() {
       </header>
 
       {/* ══════════════════════════════
-          HERO
+          HERO — full celebratory background
       ══════════════════════════════ */}
-      <section className="px-6 pt-20 pb-8 text-center max-w-5xl mx-auto">
-        <ScrollReveal>
-          <p
-            style={{
-              fontSize: '0.7rem',
-              fontWeight: 600,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: '#B45309',
-              marginBottom: 24,
-            }}
-          >
-            Invitations for every celebration
-          </p>
+      <section
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          minHeight: '92vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          /* Deep festive gradient — balloons and confetti pop against this */
+          background: 'linear-gradient(160deg, #0f0528 0%, #1c0d4a 30%, #0e1b55 60%, #0a1228 100%)',
+        }}
+      >
+        {/* Animated balloons + confetti + streamers */}
+        <CelebrationBackground />
 
-          <h1
-            style={{
-              fontFamily: "'Playfair Display', serif",
-              fontWeight: 700,
-              fontSize: 'clamp(2.8rem, 7vw, 5.2rem)',
-              lineHeight: 1.07,
-              letterSpacing: '-0.025em',
-              color: '#1C1917',
-              marginBottom: '1.4rem',
-            }}
-          >
-            Beautiful invitations,
-            <br />
-            <em style={{ fontStyle: 'italic', color: '#B45309' }}>made in minutes.</em>
-          </h1>
+        {/* Subtle radial glow in center so content area feels lit */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse 70% 60% at 50% 55%, rgba(139,92,246,0.18) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
 
-          <p
-            style={{
-              color: '#78716C',
-              fontSize: '1.05rem',
-              maxWidth: 500,
-              margin: '0 auto 2.5rem',
-              lineHeight: 1.7,
-              fontWeight: 400,
-            }}
-          >
-            Animated, themed invites for birthdays and every special occasion.
-            Share on WhatsApp, collect RSVPs, show photos live at the party.
-          </p>
-
-          <div className="flex flex-wrap gap-3 justify-center items-center mb-8">
-            <Link
-              href="/create"
+        {/* Content */}
+        <div
+          className="px-6 py-28 text-center max-w-4xl mx-auto relative"
+          style={{ zIndex: 2 }}
+        >
+          <ScrollReveal>
+            {/* Pill badge */}
+            <div
               style={{
-                background: '#B45309',
-                color: '#fff',
-                borderRadius: 8,
-                padding: '13px 32px',
-                fontWeight: 600,
-                fontSize: '0.95rem',
-                textDecoration: 'none',
-                letterSpacing: '0.01em',
-                boxShadow: '0 4px 18px rgba(180,83,9,0.28)',
-                transition: 'transform 150ms ease, box-shadow 150ms ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                background: 'rgba(255,255,255,0.1)',
+                backdropFilter: 'blur(16px)',
+                border: '1px solid rgba(255,255,255,0.22)',
+                borderRadius: 100,
+                padding: '7px 20px',
+                marginBottom: 32,
               }}
-              className="hover:scale-[1.03] active:scale-95"
             >
-              Create free invite
-            </Link>
-            <a
-              href="#themes"
-              style={{
-                background: 'transparent',
-                color: '#1C1917',
-                borderRadius: 8,
-                padding: '13px 32px',
-                fontWeight: 600,
-                fontSize: '0.95rem',
-                textDecoration: 'none',
-                border: '1.5px solid #EDE9E3',
-                letterSpacing: '0.01em',
-                transition: 'border-color 150ms ease',
-              }}
-              className="hover:border-stone-400"
-            >
-              Browse themes
-            </a>
-          </div>
+              <span style={{ fontSize: '1rem' }}>🎉</span>
+              <span
+                style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(255,255,255,0.85)',
+                }}
+              >
+                Invitations for every celebration
+              </span>
+            </div>
 
-          <p style={{ fontSize: '0.78rem', color: '#A8A29E', fontWeight: 500 }}>
-            Free to start&nbsp;·&nbsp;No subscription&nbsp;·&nbsp;60-second setup
-          </p>
-        </ScrollReveal>
+            <h1
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 700,
+                fontSize: 'clamp(2.8rem, 7vw, 5.4rem)',
+                lineHeight: 1.07,
+                letterSpacing: '-0.025em',
+                color: '#FFFFFF',
+                marginBottom: '1.4rem',
+                textShadow: '0 4px 32px rgba(0,0,0,0.5)',
+              }}
+            >
+              Beautiful invitations,
+              <br />
+              <em style={{ fontStyle: 'italic', color: '#FCD34D' }}>made in minutes.</em>
+            </h1>
+
+            <p
+              style={{
+                color: 'rgba(255,255,255,0.78)',
+                fontSize: '1.1rem',
+                maxWidth: 500,
+                margin: '0 auto 2.8rem',
+                lineHeight: 1.75,
+                fontWeight: 400,
+              }}
+            >
+              Animated, themed invites for birthdays and every special occasion.
+              Share on WhatsApp, collect RSVPs, show photos live at the party.
+            </p>
+
+            <div className="flex flex-wrap gap-4 justify-center items-center mb-10">
+              <Link
+                href="/create"
+                style={{
+                  background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                  color: '#1C1917',
+                  borderRadius: 10,
+                  padding: '15px 38px',
+                  fontWeight: 700,
+                  fontSize: '0.95rem',
+                  textDecoration: 'none',
+                  letterSpacing: '0.01em',
+                  boxShadow: '0 8px 32px rgba(245,158,11,0.5), 0 2px 8px rgba(0,0,0,0.2)',
+                  transition: 'transform 150ms ease, box-shadow 150ms ease',
+                }}
+                className="hover:scale-[1.04] active:scale-95"
+              >
+                🎈 Create free invite
+              </Link>
+              <a
+                href="#themes"
+                style={{
+                  background: 'rgba(255,255,255,0.1)',
+                  backdropFilter: 'blur(16px)',
+                  color: '#fff',
+                  borderRadius: 10,
+                  padding: '15px 38px',
+                  fontWeight: 600,
+                  fontSize: '0.95rem',
+                  textDecoration: 'none',
+                  border: '1.5px solid rgba(255,255,255,0.3)',
+                  letterSpacing: '0.01em',
+                  transition: 'background 150ms ease',
+                }}
+                className="hover:bg-white/20"
+              >
+                Browse themes
+              </a>
+            </div>
+
+            {/* Social proof strip */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
+                background: 'rgba(0,0,0,0.25)',
+                backdropFilter: 'blur(12px)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: 100,
+                padding: '8px 20px',
+              }}
+            >
+              <span style={{ fontSize: '0.88rem', letterSpacing: 1, color: '#FCD34D' }}>★★★★★</span>
+              <span style={{ width: 1, height: 14, background: 'rgba(255,255,255,0.2)', display: 'block' }} />
+              <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>
+                Free to start&nbsp;·&nbsp;No subscription&nbsp;·&nbsp;60-second setup
+              </span>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* Bottom fade into white */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 140,
+            background: 'linear-gradient(to bottom, transparent, #FFFFFF)',
+            pointerEvents: 'none',
+          }}
+        />
       </section>
 
       {/* ══════════════════════════════

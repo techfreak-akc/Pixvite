@@ -4,6 +4,34 @@
 
 /* Theme fonts loaded via Google Fonts in layout.tsx */
 
+/* ── CelebrationBackground animations ───────────────── */
+@keyframes balloonRise {
+  0%   { transform: translateY(0) translateX(0px);                              opacity: 0;   }
+  6%   { opacity: 0.78; }
+  25%  { transform: translateY(-28vh) translateX(var(--sway));                  }
+  50%  { transform: translateY(-56vh) translateX(calc(var(--sway) * -0.6));     }
+  75%  { transform: translateY(-80vh) translateX(var(--sway));                  }
+  94%  { opacity: 0.6; }
+  100% { transform: translateY(-112vh) translateX(0px);                         opacity: 0;   }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg) translateX(0);                   opacity: 0;   }
+  5%   { opacity: 0.9; }
+  35%  { transform: translateY(32vh) rotate(calc(var(--spin) * 0.33)) translateX(var(--drift)); }
+  65%  { transform: translateY(64vh) rotate(calc(var(--spin) * 0.66)) translateX(calc(var(--drift) * -0.7)); }
+  92%  { opacity: 0.7; }
+  100% { transform: translateY(110vh) rotate(var(--spin)) translateX(var(--drift)); opacity: 0; }
+}
+
+@keyframes streamerFall {
+  0%   { transform: translateY(0) rotate(var(--angle));                         opacity: 0;   }
+  8%   { opacity: 0.55; }
+  40%  { transform: translateY(46vh) rotate(calc(var(--angle) * -0.5));         }
+  75%  { transform: translateY(82vh) rotate(var(--angle));                      opacity: 0.4; }
+  100% { transform: translateY(120vh) rotate(calc(var(--angle) * 1.5));         opacity: 0;   }
+}
+
 /* ── CinematicLayout animations ─────────────────────── */
 @keyframes charFloat {
   0%, 100% { transform: translateY(0) rotate(-2deg) scale(1.15); }
