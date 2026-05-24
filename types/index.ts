@@ -100,21 +100,34 @@ export interface PlanInfo {
   features: string[]
 }
 
-export const FREE_THEMES = ['dinosaur', 'rainbow', 'first-birthday']
+// 10 free animated themes — all generic, zero licensed IP
+export const FREE_THEMES = [
+  'unicorn',        // #1 surveyed globally, girl-lean
+  'dinosaur',       // top 7 globally, gender-neutral
+  'mermaid',        // rising fast, girl-lean
+  'superhero',      // generic hero/cape, broad ages
+  'princess',       // generic crown/fairy-tale, girl-lean
+  'space',          // fastest-growing generic 2025, neutral
+  'first-birthday', // every first birthday = new parent
+  'sports',         // top 5 surveyed, gender-neutral
+  'gaming',         // top 2 for boys, generic pixel art
+  'rainbow',        // evergreen, gender-neutral
+]
 
 export const PLANS: Record<PlanType, PlanInfo> = {
   free: {
     name: 'Free',
     price: 0,
     priceId: '',
-    features: ['3 themes', 'Cinematic layout', '20 RSVPs', '7-day dashboard', 'Pixvite watermark'],
+    features: ['10 animated themes', 'Cinematic layout', 'Up to 20 RSVPs', '7-day dashboard'],
   },
   party: {
     name: 'Party',
     price: 9.99,
     priceId: process.env.NEXT_PUBLIC_STRIPE_PARTY_PRICE_ID || '',
-    features: ['All 30 themes', 'All 3 layouts', 'Unlimited RSVPs', 'Photo uploads & download', '30-day dashboard'],
+    features: ['All 10 themes', 'Unlimited RSVPs', 'Photo uploads & ZIP download', '30-day dashboard', 'Guest list export'],
   },
+  // Kept in type for backward-compat with existing DB records — not shown in UI
   premium: {
     name: 'Premium',
     price: 19.99,

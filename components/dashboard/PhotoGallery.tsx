@@ -41,8 +41,8 @@ export function PhotoGallery({ photos, partyId, childName, planAllowsPhotos }: P
     return (
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center">
         <Camera className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-        <p className="font-bold text-slate-700 mb-2">Photo uploads not included in Basic plan</p>
-        <p className="text-slate-500 text-sm">Upgrade to Party or Premium to enable guest photo uploads and the live photo wall.</p>
+        <p className="font-bold text-slate-700 mb-2">Photo uploads are a Party plan feature</p>
+        <p className="text-slate-500 text-sm">Upgrade to Party ($9.99) to let guests upload photos and download them all as a ZIP after the party.</p>
       </div>
     )
   }

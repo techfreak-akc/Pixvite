@@ -34,7 +34,7 @@ export function UpgradeModal({ open, onClose, reason }: UpgradeModalProps) {
             {reason ? `Unlock ${reason}` : 'Upgrade your plan'}
           </h2>
           <p className="text-slate-500 text-sm mt-2">
-            This feature is available on the Party or Premium plan.
+            This feature is available on the Party plan.
           </p>
         </div>
 
@@ -42,20 +42,10 @@ export function UpgradeModal({ open, onClose, reason }: UpgradeModalProps) {
           <PlanButton
             label="Party 🎉"
             price={PLANS.party.price}
-            features={['All 30 themes', 'All 3 layouts', 'Unlimited RSVPs', 'Photo uploads']}
+            features={['All 10 animated themes', 'Unlimited RSVPs', 'Guest photo uploads', 'Photo ZIP download', 'Guest list export', '30-day dashboard']}
             color="pink"
             onClick={() => {
               localStorage.setItem('pixvite_upgrade_plan', 'party')
-              onClose()
-            }}
-          />
-          <PlanButton
-            label="Premium ⭐"
-            price={PLANS.premium.price}
-            features={['Everything in Party', 'Live TV wall', 'Unlimited photos', 'Forever dashboard']}
-            color="violet"
-            onClick={() => {
-              localStorage.setItem('pixvite_upgrade_plan', 'premium')
               onClose()
             }}
           />

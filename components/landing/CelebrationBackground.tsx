@@ -11,18 +11,11 @@ const BALLOONS: Array<{
   color: string; sheen: string; x: number; delay: number
   size: number; duration: number; sway: number
 }> = [
-  { color: '#FF5252', sheen: '#FF8A80', x: 5,  delay: 0,  size: 58, duration: 20, sway: 18 },
-  { color: '#40C4FF', sheen: '#80D8FF', x: 14, delay: 5,  size: 46, duration: 24, sway: -22 },
-  { color: '#FFD740', sheen: '#FFE57F', x: 26, delay: 9,  size: 64, duration: 18, sway: 16 },
-  { color: '#69F0AE', sheen: '#B9F6CA', x: 38, delay: 2,  size: 50, duration: 22, sway: -14 },
-  { color: '#EA80FC', sheen: '#F8BBD9', x: 50, delay: 7,  size: 56, duration: 21, sway: 20 },
-  { color: '#FF6D00', sheen: '#FFAB40', x: 61, delay: 12, size: 44, duration: 25, sway: -18 },
-  { color: '#F48FB1', sheen: '#FCE4EC', x: 72, delay: 3,  size: 60, duration: 19, sway: 12 },
-  { color: '#18FFFF', sheen: '#84FFFF', x: 82, delay: 8,  size: 48, duration: 23, sway: -20 },
-  { color: '#CCFF90', sheen: '#F0FFF0', x: 91, delay: 1,  size: 42, duration: 26, sway: 15 },
-  { color: '#FF5252', sheen: '#FF8A80', x: 44, delay: 15, size: 54, duration: 20, sway: -16 },
-  { color: '#FFD740', sheen: '#FFE57F', x: 20, delay: 11, size: 40, duration: 28, sway: 22 },
-  { color: '#40C4FF', sheen: '#80D8FF', x: 95, delay: 6,  size: 52, duration: 17, sway: -12 },
+  { color: '#FF5252', sheen: '#FF8A80', x: 8,  delay: 0,  size: 56, duration: 20, sway: 18 },
+  { color: '#FFD740', sheen: '#FFE57F', x: 25, delay: 7,  size: 50, duration: 22, sway: 16 },
+  { color: '#EA80FC', sheen: '#F8BBD9', x: 50, delay: 3,  size: 58, duration: 21, sway: -20 },
+  { color: '#40C4FF', sheen: '#80D8FF', x: 72, delay: 10, size: 46, duration: 24, sway: -18 },
+  { color: '#69F0AE', sheen: '#B9F6CA', x: 88, delay: 5,  size: 44, duration: 23, sway: 14 },
 ]
 
 const CONFETTI_COLORS = [
@@ -31,26 +24,22 @@ const CONFETTI_COLORS = [
   '#18FFFF', '#FFAB40', '#CCFF90', '#FF4081',
 ]
 
-const CONFETTI = Array.from({ length: 55 }, (_, i) => ({
+const CONFETTI = Array.from({ length: 18 }, (_, i) => ({
   id: i,
   color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-  x: (i * 1.84) % 100,
-  delay: (i * 0.18) % 12,
+  x: (i * 5.6) % 100,
+  delay: (i * 0.6) % 10,
   w: 5 + (i % 7),
   h: 10 + (i % 10),
-  duration: 5 + (i % 5),
+  duration: 6 + (i % 4),
   spin: i % 2 === 0 ? 540 : -360,
   drift: (i % 3 === 0 ? 1 : -1) * (8 + (i % 14)),
 }))
 
 const STREAMERS = [
-  { color: '#FF5252', x: 8,  delay: 0,  duration: 14, angle: -12 },
-  { color: '#40C4FF', x: 22, delay: 4,  duration: 17, angle:  8 },
-  { color: '#FFD740', x: 35, delay: 2,  duration: 12, angle: -6 },
-  { color: '#69F0AE', x: 52, delay: 7,  duration: 16, angle:  10 },
-  { color: '#EA80FC', x: 67, delay: 1,  duration: 13, angle: -14 },
-  { color: '#F48FB1', x: 80, delay: 5,  duration: 18, angle:  5 },
-  { color: '#FF6D00', x: 91, delay: 3,  duration: 15, angle: -8 },
+  { color: '#FFD740', x: 18, delay: 0, duration: 14, angle: -8 },
+  { color: '#EA80FC', x: 55, delay: 5, duration: 16, angle:  9 },
+  { color: '#40C4FF', x: 82, delay: 2, duration: 15, angle: -6 },
 ]
 
 function Balloon({ color, sheen, size }: { color: string; sheen: string; size: number }) {
@@ -119,6 +108,7 @@ export function CelebrationBackground() {
             bottom: '-15%',
             animation: `balloonRise ${b.duration}s ease-in-out ${b.delay}s infinite`,
             opacity: 0,
+            willChange: 'transform, opacity',
             '--sway': `${b.sway}px`,
           } as React.CSSProperties}
         >
@@ -139,6 +129,7 @@ export function CelebrationBackground() {
             borderRadius: c.id % 4 === 0 ? '50%' : 2,
             background: c.color,
             opacity: 0,
+            willChange: 'transform, opacity',
             animation: `confettiFall ${c.duration}s ease-in ${c.delay}s infinite`,
             '--drift': `${c.drift}px`,
             '--spin': `${c.spin}deg`,

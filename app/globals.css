@@ -118,6 +118,61 @@
 .float-med  { animation: float-med  4s ease-in-out infinite; }
 .float-fast { animation: float-fast 3s ease-in-out infinite; }
 
+/* Pure vertical float — no extra rotate — used on fan cards so base rotation isn't disturbed */
+@keyframes fan-float-a { 0%, 100% { transform: translateY(0px); }   50% { transform: translateY(-12px); } }
+@keyframes fan-float-b { 0%, 100% { transform: translateY(0px); }   50% { transform: translateY(-9px);  } }
+@keyframes fan-float-c { 0%, 100% { transform: translateY(0px); }   50% { transform: translateY(-15px); } }
+.fan-float-a { animation: fan-float-a 5.2s ease-in-out infinite; }
+.fan-float-b { animation: fan-float-b 4.1s ease-in-out infinite; }
+.fan-float-c { animation: fan-float-c 3.4s ease-in-out infinite; }
+
+/* ── Fan card hover system ──────────────────────────────── */
+/*
+  Spring cubic-bezier (slight overshoot) makes the card feel alive, like it
+  physically pops forward. Perfect tone for a playful birthday app.
+*/
+.fan-container {
+  isolation: isolate; /* own stacking context so z-index battles stay local */
+}
+
+.fan-card {
+  transition:
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity   220ms ease,
+    filter    220ms ease;
+}
+
+/* Hovered card: snap upright, rise, full brightness */
+.fan-card:hover {
+  transform: rotate(0deg) scale(1.16) translateY(-28px) !important;
+  z-index: 20 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* All other cards dim when the container is being hovered */
+.fan-container:hover .fan-card:not(:hover) {
+  opacity: 0.42 !important;
+  filter: brightness(0.52) saturate(0.55) !important;
+}
+
+/* Pause the bob on the hovered card so the rise feels intentional */
+.fan-card:hover .fan-float-wrapper {
+  animation-play-state: paused;
+}
+
+/* Glow pulse on hover — uses CSS var --card-glow set per-card (RGB triplet) */
+.fan-card-shell {
+  transition: box-shadow 360ms ease;
+}
+.fan-card:hover .fan-card-shell {
+  box-shadow:
+    0 0 0 1px rgba(var(--card-glow), 0.35),
+    0 0 48px 8px rgba(var(--card-glow), 0.45),
+    0 24px 64px rgba(var(--card-glow), 0.35),
+    0 6px 20px rgba(0, 0, 0, 0.8) !important;
+}
+
 .step-number {
   background: linear-gradient(135deg, #ec4899, #db2777);
   border-radius: 9999px;
@@ -166,10 +221,19 @@ body {
 
 body {
   color: rgb(var(--foreground));
-  background: rgb(var(--background));
   font-family: 'Poppins', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* ── Gradient mesh — fixed so it stays put while sections scroll over it ── */
+  background:
+    radial-gradient(ellipse 65% 55% at 12% 18%, rgba(194,67,90,0.68)   0%, transparent 58%),
+    radial-gradient(ellipse 55% 48% at 88% 12%, rgba(232,155,165,0.62) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 52% at 82% 70%, rgba(80,138,118,0.58)  0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 28% 88%, rgba(224,112,90,0.62)  0%, transparent 55%),
+    radial-gradient(ellipse 45% 40% at 55% 45%, rgba(175,130,185,0.35) 0%, transparent 60%),
+    linear-gradient(145deg, #8A9ABE 0%, #9C8FB2 35%, #7E9BB2 65%, #8A95B8 100%);
+  background-attachment: fixed;
 }
 
 /* Hide scrollbars on the live wall (utility) */
@@ -245,4 +309,114 @@ input[type='range']::-webkit-slider-thumb {
   border-radius: 50%;
   background: currentColor;
   cursor: pointer;
+}
+
+/* ── Liquid Glass Buttons ───────────────────────────────────
+   Neutral glass pill — shows the gradient mesh behind it.
+   Specular top rim + subtle depth, exactly like the reference.
+──────────────────────────────────────────────────────────── */
+.liquid-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 13px 32px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.65),
+    inset 0 -1px 0 rgba(0,0,0,0.06),
+    0 4px 24px rgba(0,0,0,0.12),
+    0 1px 4px rgba(0,0,0,0.08);
+  transition:
+    background 240ms ease,
+    box-shadow 240ms ease,
+    transform 200ms cubic-bezier(0.34,1.56,0.64,1);
+  white-space: nowrap;
+}
+.liquid-glass-btn:hover {
+  background: rgba(255,255,255,0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    inset 0 -1px 0 rgba(0,0,0,0.06),
+    0 8px 32px rgba(0,0,0,0.16),
+    0 2px 8px rgba(0,0,0,0.1);
+  transform: scale(1.03) translateY(-1px);
+}
+.liquid-glass-btn:active {
+  transform: scale(0.97);
+  background: rgba(255,255,255,0.22);
+}
+
+/* Primary variant — warm orange inner glow for main CTAs */
+.liquid-glass-btn-primary {
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -1px 0 rgba(249,115,22,0.15),
+    0 0 32px rgba(249,115,22,0.28),
+    0 4px 24px rgba(0,0,0,0.15),
+    0 1px 4px rgba(0,0,0,0.1);
+}
+.liquid-glass-btn-primary:hover {
+  background: rgba(255,255,255,0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.85),
+    inset 0 -1px 0 rgba(249,115,22,0.2),
+    0 0 48px rgba(249,115,22,0.38),
+    0 8px 32px rgba(0,0,0,0.18),
+    0 2px 8px rgba(0,0,0,0.1);
+  transform: scale(1.04) translateY(-2px);
+}
+
+/* Nav-sized compact variant */
+.liquid-glass-btn-sm {
+  padding: 8px 20px;
+  font-size: 0.875rem;
+}
+
+/* ── Liquid glass panels ─────────────────────────────────── */
+.glass-panel {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 -1px 0 rgba(0,30,60,0.08),
+    0 8px 32px rgba(0,30,60,0.15),
+    0 2px 8px rgba(0,0,0,0.08);
+}
+
+.glass-panel-indigo {
+  background: rgba(249,115,22,0.1);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(249,115,22,0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    0 8px 32px rgba(249,115,22,0.12),
+    0 2px 8px rgba(0,0,0,0.08);
+}
+
+.glass-panel-popular {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 2px solid #F97316;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.65),
+    0 0 0 1px rgba(249,115,22,0.15),
+    0 16px 48px rgba(0,30,60,0.2),
+    0 4px 16px rgba(0,0,0,0.1);
 }

@@ -18,9 +18,8 @@ interface Props {
 
 const CATEGORIES: { id: ThemeConfig['category'] | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'tv-characters', label: 'TV characters' },
-  { id: 'heroes', label: 'Heroes' },
   { id: 'fantasy', label: 'Fantasy' },
+  { id: 'heroes', label: 'Heroes' },
   { id: 'animals', label: 'Animals' },
   { id: 'action', label: 'Action' },
   { id: 'classic', label: 'Classic' },
@@ -57,7 +56,7 @@ export function ThemePicker({ value, onChange, plan }: Props) {
     <div className="space-y-4">
       {isFree && (
         <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
-          🔒 Free plan includes 3 themes. <span className="font-semibold">Upgrade to Party</span> to unlock all 30.
+          🎉 10 animated themes are free. <span className="font-semibold">Upgrade to Party</span> to unlock all {THEMES.length} themes + photo uploads.
         </div>
       )}
 

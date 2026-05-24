@@ -338,7 +338,7 @@ function PlanPicker({ value, onChange }: { value: PlanType; onChange: (p: PlanTy
       id: 'free',
       label: 'Free',
       price: '$0',
-      features: ['3 themes (Dino, Rainbow, 1st Birthday)', 'Cinematic layout only', 'Up to 20 RSVPs', '7-day dashboard', 'Pixvite watermark'],
+      features: ['10 animated themes', 'Cinematic layout', 'Up to 20 RSVPs', '7-day dashboard'],
       cta: 'Start Free',
       note: 'No credit card needed',
     },
@@ -347,20 +347,13 @@ function PlanPicker({ value, onChange }: { value: PlanType; onChange: (p: PlanTy
       label: 'Party',
       price: '$9.99',
       badge: 'Most Popular',
-      features: ['All 30 themes', 'All 3 layouts', 'Unlimited RSVPs', 'Guest photo uploads + download', '30-day dashboard'],
+      features: ['All 24 themes unlocked', 'Unlimited RSVPs', 'Guest photo uploads + ZIP download', '30-day dashboard', 'Guest list export'],
       cta: 'Choose Party',
-    },
-    {
-      id: 'premium',
-      label: 'Premium',
-      price: '$19.99',
-      features: ['Everything in Party', 'Live TV photo wall', 'Unlimited photos', 'Dashboard forever'],
-      cta: 'Go Premium',
     },
   ]
 
   return (
-    <div className="grid sm:grid-cols-3 gap-4">
+    <div className="grid sm:grid-cols-2 gap-4 max-w-lg mx-auto">
       {plans.map((p) => {
         const selected = value === p.id
         return (

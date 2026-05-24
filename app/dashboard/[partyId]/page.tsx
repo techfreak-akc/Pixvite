@@ -46,8 +46,7 @@ export default async function DashboardPage({ params }: Props) {
   const attending = rsvps.filter((r) => r.attending)
   const notAttending = rsvps.filter((r) => !r.attending)
   const { label: countdown } = daysUntil(party.date)
-  const planAllowsPhotos = ['party', 'premium'].includes(party.plan)
-  const planAllowsWall = party.plan === 'premium'
+  const planAllowsPhotos = party.plan === 'party'
 
   const isExpired = party.dashboard_expires_at
     ? new Date(party.dashboard_expires_at) < new Date()
@@ -194,7 +193,6 @@ export default async function DashboardPage({ params }: Props) {
           partyId={party.id}
           childName={party.child_name}
           appUrl={appUrl()}
-          planAllowsWall={planAllowsWall}
         />
 
         {/* ── GUEST LIST ── */}
@@ -224,17 +222,50 @@ export default async function DashboardPage({ params }: Props) {
         </section>
 
         {/* ── LIVE WALL ── */}
-        {!planAllowsWall && (
-          <section>
-            <SectionHeading>Live TV Wall</SectionHeading>
-            <UpgradeGate
-              icon="📺"
-              title="Live TV Wall is a Premium feature"
-              body="Display a live photo slideshow on a TV at your party as guests upload photos."
-              cta="Upgrade to Premium — $19.99"
-            />
-          </section>
-        )}
+        <section>
+          <SectionHeading>Live TV Wall</SectionHeading>
+          <div
+            className="p-8 text-center"
+            style={{
+              background: '#FFFFFF',
+              borderRadius: 14,
+              border: '1.5px dashed #DDD6FE',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
+            }}
+          >
+            <div style={{ fontSize: '2.4rem', marginBottom: 12 }}>📺</div>
+            <p
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 700,
+                fontSize: '1rem',
+                color: '#1C1917',
+                marginBottom: 6,
+              }}
+            >
+              Live TV Wall is coming soon
+            </p>
+            <p style={{ fontSize: '0.88rem', color: '#78716C', maxWidth: 360, margin: '0 auto 16px' }}>
+              Cast a live photo slideshow to any TV at your party as guests upload photos in real time.
+            </p>
+            <a
+              href="/coming-soon"
+              style={{
+                display: 'inline-block',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                color: '#7C3AED',
+                textDecoration: 'none',
+                background: '#F5F3FF',
+                border: '1.5px solid #DDD6FE',
+                borderRadius: 100,
+                padding: '6px 18px',
+              }}
+            >
+              🚀 See what&apos;s coming →
+            </a>
+          </div>
+        </section>
 
       </div>
     </div>

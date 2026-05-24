@@ -8,10 +8,9 @@ interface QuickActionsProps {
   partyId: string
   childName: string
   appUrl: string
-  planAllowsWall: boolean
 }
 
-export function QuickActions({ partyId, childName, appUrl, planAllowsWall }: QuickActionsProps) {
+export function QuickActions({ partyId, childName, appUrl }: QuickActionsProps) {
   const [copied, setCopied] = useState(false)
 
   const shareUrl = `${appUrl}/party/${partyId}`
@@ -104,29 +103,26 @@ export function QuickActions({ partyId, childName, appUrl, planAllowsWall }: Qui
           </div>
         </button>
 
-        {/* TV Wall */}
+        {/* TV Wall — coming soon */}
         <button
-          onClick={planAllowsWall ? openWall : undefined}
-          disabled={!planAllowsWall}
-          className="flex items-center gap-3 rounded-2xl p-4 text-left transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+          disabled
+          className="flex items-center gap-3 rounded-2xl p-4 text-left opacity-60 cursor-not-allowed"
           style={{
-            background: planAllowsWall ? 'linear-gradient(135deg, #faf5ff, #ede9fe)' : '#fafafa',
-            border: `3px solid ${planAllowsWall ? 'rgba(196,181,253,0.5)' : 'rgba(0,0,0,0.06)'}`,
-            boxShadow: 'inset -1px -2px 6px rgba(0,0,0,0.03), 0 4px 14px rgba(124,58,237,0.06)',
+            background: '#fafafa',
+            border: '3px solid rgba(0,0,0,0.06)',
+            boxShadow: 'inset -1px -2px 6px rgba(0,0,0,0.03)',
           }}
         >
           <span className="text-2xl">📺</span>
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-slate-800" style={{ fontFamily: "'Fredoka', sans-serif" }}>Live TV Wall</span>
-              {!planAllowsWall && (
-                <span
-                  className="text-[0.55rem] font-bold tracking-wider px-2 py-0.5 rounded-full"
-                  style={{ background: '#fef3c7', color: '#b45309' }}
-                >
-                  PREMIUM
-                </span>
-              )}
+              <span
+                className="text-[0.55rem] font-bold tracking-wider px-2 py-0.5 rounded-full"
+                style={{ background: '#F5F3FF', color: '#7C3AED', border: '1px solid #DDD6FE' }}
+              >
+                COMING SOON
+              </span>
             </div>
             <div className="text-xs text-slate-500 font-semibold">Show photos on your TV</div>
           </div>
