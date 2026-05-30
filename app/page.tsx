@@ -3,35 +3,35 @@
 // Aesthetic: Paperless Post-inspired — card-forward, white space, refined, curated
 
 import Link from 'next/link'
-import { HeroInvitePreview } from '@/components/landing/HeroInvitePreview'
 import { ScrollReveal } from '@/components/landing/ScrollReveal'
-import { CelebrationBackground } from '@/components/landing/CelebrationBackground'
 
 export default function HomePage() {
   return (
     <main
       className="min-h-screen overflow-x-hidden"
-      style={{ background: 'transparent', fontFamily: "'DM Sans', sans-serif", color: '#FFFFFF' }}
+      style={{ background: 'transparent', fontFamily: "'DM Sans', sans-serif", color: '#1A1827' }}
     >
       {/* ══════════════════════════════
           NAV
       ══════════════════════════════ */}
       <header
-        className="sticky top-0 z-50"
+        className="relative z-50"
         style={{
-          background: 'rgba(255,255,255,0.12)',
-          backdropFilter: 'blur(24px)',
-          borderBottom: '1px solid rgba(255,255,255,0.2)',
+          background: 'rgba(255,255,255,0.72)',
+          backdropFilter: 'blur(28px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(28px) saturate(160%)',
+          borderBottom: '1px solid rgba(0,0,0,0.06)',
+          boxShadow: '0 1px 0 rgba(255,255,255,0.9)',
         }}
       >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center relative">
           <Link
             href="/"
             style={{
               fontFamily: "'Playfair Display', serif",
               fontWeight: 700,
               fontSize: '1.25rem',
-              color: '#FFFFFF',
+              color: '#1A1827',
               letterSpacing: '-0.01em',
               textDecoration: 'none',
             }}
@@ -39,13 +39,13 @@ export default function HomePage() {
             Pixvite
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium" style={{ color: 'rgba(255,255,255,0.75)' }}>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium absolute left-1/2 -translate-x-1/2" style={{ color: 'rgba(42,37,48,0.62)' }}>
             {[['How it works', '#how-it-works'], ['Themes', '#themes'], ['Pricing', '#pricing']].map(([label, href]) => (
               <a
                 key={label}
                 href={href}
-                style={{ textDecoration: 'none', transition: 'color 150ms' }}
-                className="hover:text-white"
+                style={{ textDecoration: 'none', transition: 'color 150ms', color: 'rgba(42,37,48,0.62)' }}
+                className="hover:text-[#1A1827]"
               >
                 {label}
               </a>
@@ -58,7 +58,7 @@ export default function HomePage() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 5,
-                color: '#F97316',
+                color: '#C85A08',
                 fontWeight: 600,
               }}
             >
@@ -68,11 +68,11 @@ export default function HomePage() {
                   fontWeight: 700,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  background: 'rgba(249,115,22,0.12)',
-                  border: '1px solid rgba(249,115,22,0.25)',
+                  background: 'rgba(200,90,8,0.09)',
+                  border: '1px solid rgba(200,90,8,0.18)',
                   borderRadius: 100,
                   padding: '2px 7px',
-                  color: '#F97316',
+                  color: '#C85A08',
                 }}
               >
                 New
@@ -81,9 +81,26 @@ export default function HomePage() {
             </Link>
           </nav>
 
-          <Link href="/create" className="liquid-glass-btn liquid-glass-btn-sm">
-            Get started
-          </Link>
+          {/* Right side: My parties + Get started */}
+          <div className="hidden md:flex items-center gap-3 ml-auto">
+            <Link
+              href="/my-parties"
+              style={{
+                textDecoration: 'none',
+                fontSize: '0.875rem',
+                fontWeight: 500,
+                color: 'rgba(42,37,48,0.62)',
+                transition: 'color 150ms',
+              }}
+              className="hover:text-[#1A1827]"
+            >
+              My parties
+            </Link>
+            <Link href="/create" className="liquid-glass-btn liquid-glass-btn-primary liquid-glass-btn-sm">
+              Get started
+            </Link>
+          </div>
+
         </div>
       </header>
 
@@ -104,10 +121,7 @@ export default function HomePage() {
       >
         {/* Subtle darkening so text pops over the colorful mesh */}
         <div aria-hidden style={{ position: 'absolute', inset: 0, pointerEvents: 'none',
-          background: 'rgba(0,0,0,0.22)' }} />
-
-        {/* Animated balloons + confetti + streamers */}
-        <CelebrationBackground />
+          background: 'rgba(255,255,255,0.08)' }} />
 
         {/* Content */}
         <div
@@ -121,9 +135,9 @@ export default function HomePage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 8,
-                background: 'rgba(255,255,255,0.1)',
+                background: 'rgba(255,255,255,0.65)',
                 backdropFilter: 'blur(16px)',
-                border: '1px solid rgba(255,255,255,0.22)',
+                border: '1px solid rgba(0,0,0,0.07)',
                 borderRadius: 100,
                 padding: '7px 20px',
                 marginBottom: 32,
@@ -136,7 +150,7 @@ export default function HomePage() {
                   fontWeight: 700,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.85)',
+                  color: 'rgba(42,37,48,0.7)',
                 }}
               >
                 Beautiful birthday invitations
@@ -150,19 +164,18 @@ export default function HomePage() {
                 fontSize: 'clamp(2.8rem, 7vw, 5.4rem)',
                 lineHeight: 1.07,
                 letterSpacing: '-0.025em',
-                color: '#FFFFFF',
+                color: '#1A1827',
                 marginBottom: '1.4rem',
-                textShadow: '0 4px 32px rgba(0,0,0,0.5)',
               }}
             >
               Beautiful invitations,
               <br />
-              <em style={{ fontStyle: 'italic', color: '#FED7AA' }}>made in minutes.</em>
+              <em style={{ fontStyle: 'italic', color: '#C85A08' }}>made in minutes.</em>
             </h1>
 
             <p
               style={{
-                color: 'rgba(255,255,255,0.78)',
+                color: 'rgba(42,37,48,0.62)',
                 fontSize: '1.1rem',
                 maxWidth: 500,
                 margin: '0 auto 2.8rem',
@@ -189,16 +202,16 @@ export default function HomePage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 10,
-                background: 'rgba(0,0,0,0.25)',
+                background: 'rgba(255,255,255,0.60)',
                 backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255,255,255,0.1)',
+                border: '1px solid rgba(0,0,0,0.07)',
                 borderRadius: 100,
                 padding: '8px 20px',
               }}
             >
-              <span style={{ fontSize: '0.88rem', letterSpacing: 1, color: '#FED7AA' }}>★★★★★</span>
-              <span style={{ width: 1, height: 14, background: 'rgba(255,255,255,0.2)', display: 'block' }} />
-              <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>
+              <span style={{ fontSize: '0.88rem', letterSpacing: 1, color: '#C85A08' }}>★★★★★</span>
+              <span style={{ width: 1, height: 14, background: 'rgba(0,0,0,0.12)', display: 'block' }} />
+              <span style={{ fontSize: '0.72rem', color: 'rgba(42,37,48,0.55)', fontWeight: 500 }}>
                 Free to start&nbsp;·&nbsp;No subscription&nbsp;·&nbsp;60-second setup
               </span>
             </div>
@@ -230,11 +243,11 @@ export default function HomePage() {
         style={{
           position: 'relative',
           padding: '96px 0 80px',
-          background: 'rgba(0,0,0,0.18)',
+          background: 'rgba(255,255,255,0.25)',
         }}
       >
         {/* Dot-grid texture */}
-        <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px)', backgroundSize: '28px 28px', pointerEvents: 'none' }} />
+        <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(0,0,0,0.045) 1px, transparent 1px)', backgroundSize: '28px 28px', pointerEvents: 'none' }} />
 
         {/* Ambient glows behind the fan */}
         <div aria-hidden style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
@@ -245,15 +258,15 @@ export default function HomePage() {
 
         {/* Heading */}
         <div className="text-center px-6 mb-16 relative" style={{ zIndex: 2 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.25)', borderRadius: 100, padding: '5px 16px', marginBottom: 18 }}>
-            <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#FED7AA', fontFamily: "'DM Sans', sans-serif" }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(200,90,8,0.08)', border: '1px solid rgba(200,90,8,0.18)', borderRadius: 100, padding: '5px 16px', marginBottom: 18 }}>
+            <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C85A08', fontFamily: "'DM Sans', sans-serif" }}>
               10 free animated themes
             </span>
           </div>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1.15, marginBottom: 10 }}>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#1A1827', letterSpacing: '-0.02em', lineHeight: 1.15, marginBottom: 10 }}>
             A theme for every birthday.
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.95rem', fontFamily: "'DM Sans', sans-serif" }}>
+          <p style={{ color: 'rgba(42,37,48,0.5)', fontSize: '0.95rem', fontFamily: "'DM Sans', sans-serif" }}>
             Each one fully animated — characters, confetti, the works.
           </p>
         </div>
@@ -353,18 +366,18 @@ export default function HomePage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.12)',
+                background: 'rgba(255,255,255,0.62)',
+                border: '1px solid rgba(0,0,0,0.08)',
                 borderRadius: 100,
                 padding: '7px 16px',
                 textDecoration: 'none',
                 backdropFilter: 'blur(8px)',
                 transition: 'background 150ms',
               }}
-              className="hover:bg-white/[0.1]"
+              className="hover:bg-white/90"
             >
               <span style={{ fontSize: '1rem' }}>{t.emoji}</span>
-              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'rgba(255,255,255,0.8)', fontFamily: "'DM Sans', sans-serif", whiteSpace: 'nowrap' }}>{t.name}</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'rgba(42,37,48,0.75)', fontFamily: "'DM Sans', sans-serif", whiteSpace: 'nowrap' }}>{t.name}</span>
             </Link>
           ))}
           <Link
@@ -373,16 +386,16 @@ export default function HomePage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              background: 'rgba(249,115,22,0.15)',
-              border: '1px solid rgba(249,115,22,0.25)',
+              background: 'rgba(200,90,8,0.09)',
+              border: '1px solid rgba(200,90,8,0.18)',
               borderRadius: 100,
               padding: '7px 16px',
               textDecoration: 'none',
               transition: 'background 150ms',
             }}
-            className="hover:bg-orange-900/30"
+            className="hover:bg-orange-50"
           >
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#FED7AA', fontFamily: "'DM Sans', sans-serif" }}>+14 more →</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#C85A08', fontFamily: "'DM Sans', sans-serif" }}>+14 more →</span>
           </Link>
         </div>
 
@@ -395,60 +408,12 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════
-          DIVIDER
-      ══════════════════════════════ */}
-      <div className="max-w-6xl mx-auto px-6">
-        <hr style={{ border: 'none', borderTop: '1px solid rgba(255,255,255,0.08)' }} />
-      </div>
-
-      {/* ══════════════════════════════
-          LIVE PREVIEW
-      ══════════════════════════════ */}
-      <section className="px-6 py-20" style={{ background: 'transparent' }}>
-        <div className="max-w-6xl mx-auto">
-          <ScrollReveal>
-            <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F97316', textAlign: 'center', marginBottom: 12 }}>
-              Live preview
-            </p>
-            <h2
-              style={{
-                fontFamily: "'Playfair Display', serif",
-                fontWeight: 700,
-                fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
-                color: '#FFFFFF',
-                letterSpacing: '-0.02em',
-                textAlign: 'center',
-                marginBottom: 8,
-              }}
-            >
-              See exactly what your guests see.
-            </h2>
-            <p
-              style={{
-                textAlign: 'center',
-                color: 'rgba(255,255,255,0.65)',
-                fontSize: '0.95rem',
-                marginBottom: 48,
-              }}
-            >
-              Switch themes live — each one fully animated.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <div className="flex justify-center">
-              <HeroInvitePreview />
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════
           HOW IT WORKS
       ══════════════════════════════ */}
       <section id="how-it-works" className="px-6 py-24" style={{ background: 'transparent' }}>
         <div className="max-w-4xl mx-auto">
           <ScrollReveal>
-            <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F97316', textAlign: 'center', marginBottom: 12 }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C85A08', textAlign: 'center', marginBottom: 12 }}>
               How it works
             </p>
             <h2
@@ -456,7 +421,7 @@ export default function HomePage() {
                 fontFamily: "'Playfair Display', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
-                color: '#FFFFFF',
+                color: '#1A1827',
                 letterSpacing: '-0.02em',
                 textAlign: 'center',
                 marginBottom: 64,
@@ -475,7 +440,7 @@ export default function HomePage() {
                       fontFamily: "'Playfair Display', serif",
                       fontWeight: 700,
                       fontSize: '4.5rem',
-                      color: 'rgba(255,255,255,0.1)',
+                      color: 'rgba(42,37,48,0.09)',
                       lineHeight: 1,
                       marginBottom: 20,
                       letterSpacing: '-0.04em',
@@ -488,13 +453,13 @@ export default function HomePage() {
                       fontFamily: "'Playfair Display', serif",
                       fontWeight: 700,
                       fontSize: '1.1rem',
-                      color: '#FFFFFF',
+                      color: '#1A1827',
                       marginBottom: 10,
                     }}
                   >
                     {step.title}
                   </h3>
-                  <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem', lineHeight: 1.7 }}>
+                  <p style={{ color: 'rgba(42,37,48,0.60)', fontSize: '0.9rem', lineHeight: 1.7 }}>
                     {step.body}
                   </p>
                 </div>
@@ -510,7 +475,7 @@ export default function HomePage() {
       <section className="px-6 py-24" style={{ background: 'transparent' }}>
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
-            <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F97316', textAlign: 'center', marginBottom: 12 }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C85A08', textAlign: 'center', marginBottom: 12 }}>
               Features
             </p>
             <h2
@@ -518,7 +483,7 @@ export default function HomePage() {
                 fontFamily: "'Playfair Display', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
-                color: '#FFFFFF',
+                color: '#1A1827',
                 letterSpacing: '-0.02em',
                 textAlign: 'center',
                 marginBottom: 64,
@@ -534,10 +499,10 @@ export default function HomePage() {
                   style={{
                     padding: '36px 30px',
                     borderRadius: 16,
-                    background: 'rgba(255,255,255,0.14)',
-                    border: '1px solid rgba(255,255,255,0.3)',
+                    background: 'rgba(255,255,255,0.58)',
+                    border: '1px solid rgba(255,255,255,0.88)',
                     backdropFilter: 'blur(24px)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5), 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.95), 0 6px 28px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
                   }}
                 >
                   <div style={{ fontSize: '1.8rem', marginBottom: 18 }}>{f.emoji}</div>
@@ -546,7 +511,7 @@ export default function HomePage() {
                       fontFamily: "'Playfair Display', serif",
                       fontWeight: 700,
                       fontSize: '1.05rem',
-                      color: '#FFFFFF',
+                      color: '#1A1827',
                       marginBottom: 10,
                     }}
                   >
@@ -558,8 +523,8 @@ export default function HomePage() {
                           fontSize: '0.55rem',
                           fontFamily: "'DM Sans', sans-serif",
                           fontWeight: 700,
-                          background: 'rgba(249,115,22,0.12)',
-                          color: '#F97316',
+                          background: 'rgba(200,90,8,0.09)',
+                          color: '#C85A08',
                           borderRadius: 100,
                           padding: '2px 8px',
                           letterSpacing: '0.08em',
@@ -571,7 +536,7 @@ export default function HomePage() {
                       </span>
                     )}
                   </h3>
-                  <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.88rem', lineHeight: 1.7 }}>
+                  <p style={{ color: 'rgba(42,37,48,0.62)', fontSize: '0.88rem', lineHeight: 1.7 }}>
                     {f.body}
                   </p>
                 </div>
@@ -587,7 +552,7 @@ export default function HomePage() {
       <section id="pricing" className="px-6 py-24" style={{ background: 'transparent' }}>
         <div className="max-w-5xl mx-auto">
           <ScrollReveal>
-            <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F97316', textAlign: 'center', marginBottom: 12 }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C85A08', textAlign: 'center', marginBottom: 12 }}>
               Pricing
             </p>
             <h2
@@ -595,7 +560,7 @@ export default function HomePage() {
                 fontFamily: "'Playfair Display', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
-                color: '#FFFFFF',
+                color: '#1A1827',
                 letterSpacing: '-0.02em',
                 textAlign: 'center',
                 marginBottom: 8,
@@ -603,7 +568,7 @@ export default function HomePage() {
             >
               Simple, honest pricing.
             </h2>
-            <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.7)', fontSize: '0.95rem', marginBottom: 56 }}>
+            <p style={{ textAlign: 'center', color: 'rgba(42,37,48,0.55)', fontSize: '0.95rem', marginBottom: 56 }}>
               One party, one payment. No subscriptions, ever.
             </p>
           </ScrollReveal>
@@ -620,18 +585,18 @@ export default function HomePage() {
             <div
               className="mt-8 text-center py-5 px-6 max-w-3xl mx-auto"
               style={{
-                background: 'rgba(249,115,22,0.08)',
+                background: 'rgba(200,90,8,0.06)',
                 borderRadius: 12,
-                border: '1.5px dashed rgba(249,115,22,0.25)',
+                border: '1.5px dashed rgba(200,90,8,0.20)',
               }}
             >
-              <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.7)' }}>
+              <p style={{ fontSize: '0.88rem', color: 'rgba(42,37,48,0.62)' }}>
                 <span style={{ fontSize: '1rem', marginRight: 6 }}>🚀</span>
-                <strong style={{ color: '#FFFFFF' }}>Live TV wall, AI custom themes &amp; more</strong>
+                <strong style={{ color: '#1A1827' }}>Live TV wall, AI custom themes &amp; more</strong>
                 {' '}are in development.{' '}
                 <a
                   href="/coming-soon"
-                  style={{ color: '#FB923C', fontWeight: 600, textDecoration: 'none' }}
+                  style={{ color: '#C85A08', fontWeight: 600, textDecoration: 'none' }}
                 >
                   See what&apos;s coming →
                 </a>
@@ -647,8 +612,9 @@ export default function HomePage() {
       ══════════════════════════════ */}
       <section
         style={{
-          background: 'rgba(0,0,0,0.35)',
-          backdropFilter: 'blur(12px)',
+          background: 'rgba(255,255,255,0.50)',
+          backdropFilter: 'blur(20px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(160%)',
           padding: '96px 24px',
           textAlign: 'center',
           position: 'relative',
@@ -656,9 +622,9 @@ export default function HomePage() {
         }}
       >
         {/* subtle top rule */}
-        <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 80, height: 2, background: '#F97316', borderRadius: 1 }} />
+        <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 80, height: 2, background: '#C85A08', borderRadius: 1 }} />
         <ScrollReveal>
-          <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F97316', marginBottom: 20 }}>
+          <p style={{ fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#C85A08', marginBottom: 20 }}>
             Get started today
           </p>
           <h2
@@ -666,7 +632,7 @@ export default function HomePage() {
               fontFamily: "'Playfair Display', serif",
               fontWeight: 700,
               fontSize: 'clamp(2.2rem, 5vw, 3.8rem)',
-              color: '#FFFFFF',
+              color: '#1A1827',
               letterSpacing: '-0.025em',
               marginBottom: 20,
               lineHeight: 1.1,
@@ -674,7 +640,7 @@ export default function HomePage() {
           >
             Create your invite today.
           </h2>
-          <p style={{ color: '#5A6A87', fontSize: '1rem', marginBottom: 44, fontWeight: 400 }}>
+          <p style={{ color: 'rgba(42,37,48,0.55)', fontSize: '1rem', marginBottom: 44, fontWeight: 400 }}>
             Free to start. Takes 60 seconds. No credit card needed.
           </p>
           <Link href="/create" className="liquid-glass-btn liquid-glass-btn-primary" style={{ fontSize: '0.95rem', padding: '15px 40px' }}>
@@ -688,9 +654,9 @@ export default function HomePage() {
       ══════════════════════════════ */}
       <footer
         style={{
-          background: 'rgba(0,0,0,0.3)',
+          background: 'rgba(255,255,255,0.55)',
           backdropFilter: 'blur(12px)',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
+          borderTop: '1px solid rgba(0,0,0,0.06)',
           padding: '24px 24px',
         }}
       >
@@ -699,7 +665,7 @@ export default function HomePage() {
             style={{
               fontFamily: "'Playfair Display', serif",
               fontWeight: 700,
-              color: '#fff',
+              color: '#1A1827',
               fontSize: '1.05rem',
             }}
           >
@@ -707,12 +673,12 @@ export default function HomePage() {
           </span>
           <div className="flex items-center gap-6 text-xs font-medium">
             {['Privacy', 'Terms', 'Contact'].map((label) => (
-              <a key={label} href="#" style={{ color: '#3D4F6E', textDecoration: 'none', transition: 'color 150ms' }} className="hover:text-white">
+              <a key={label} href="#" style={{ color: 'rgba(42,37,48,0.50)', textDecoration: 'none', transition: 'color 150ms' }} className="hover:text-[#1A1827]">
                 {label}
               </a>
             ))}
           </div>
-          <p style={{ color: '#3D4F6E', fontSize: '0.75rem' }}>© 2025 Pixvite</p>
+          <p style={{ color: 'rgba(42,37,48,0.40)', fontSize: '0.75rem' }}>© 2025 Pixvite</p>
         </div>
       </footer>
     </main>
@@ -864,12 +830,12 @@ function PricingCard({
       style={{
         padding: '32px 28px',
         borderRadius: 16,
-        background: popular ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.04)',
-        border: popular ? '2px solid #F97316' : '1px solid rgba(255,255,255,0.08)',
+        background: popular ? 'rgba(255,255,255,0.68)' : 'rgba(255,255,255,0.50)',
+        border: popular ? '2px solid rgba(200,90,8,0.55)' : '1px solid rgba(255,255,255,0.85)',
         backdropFilter: popular ? 'blur(24px)' : 'blur(20px)',
         boxShadow: popular
-          ? 'inset 0 1px 0 rgba(255,255,255,0.15), 0 16px 48px rgba(249,115,22,0.15), 0 4px 16px rgba(0,0,0,0.5)'
-          : 'inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 20px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2)',
+          ? 'inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 1px rgba(200,90,8,0.06), 0 12px 40px rgba(200,90,8,0.10), 0 4px 16px rgba(0,0,0,0.06)'
+          : 'inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 20px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
         position: 'relative',
       }}
     >
@@ -880,7 +846,7 @@ function PricingCard({
             top: -13,
             left: '50%',
             transform: 'translateX(-50%)',
-            background: '#F97316',
+            background: '#C85A08',
             color: '#fff',
             fontSize: '0.6rem',
             fontWeight: 700,
@@ -900,7 +866,7 @@ function PricingCard({
           fontFamily: "'Playfair Display', serif",
           fontWeight: 700,
           fontSize: '1.05rem',
-          color: '#FFFFFF',
+          color: '#1A1827',
           marginBottom: 12,
         }}
       >
@@ -912,14 +878,14 @@ function PricingCard({
           fontFamily: "'Playfair Display', serif",
           fontWeight: 700,
           fontSize: '2.2rem',
-          color: '#FFFFFF',
+          color: '#1A1827',
           marginBottom: 2,
           letterSpacing: '-0.02em',
         }}
       >
         {price}
       </div>
-      <p style={{ fontSize: '0.75rem', fontWeight: 500, color: 'rgba(255,255,255,0.6)', marginBottom: 24 }}>{sub}</p>
+      <p style={{ fontSize: '0.75rem', fontWeight: 500, color: 'rgba(42,37,48,0.50)', marginBottom: 24 }}>{sub}</p>
 
       <ul style={{ marginBottom: 28, display: 'flex', flexDirection: 'column', gap: 9 }}>
         {features.map((f, i) => (
@@ -927,7 +893,7 @@ function PricingCard({
             <span
               style={{
                 fontWeight: 700,
-                color: f.ok ? '#FB923C' : 'rgba(255,255,255,0.3)',
+                color: f.ok ? '#C85A08' : 'rgba(42,37,48,0.25)',
                 flexShrink: 0,
                 marginTop: 1,
                 fontSize: '0.8rem',
@@ -935,7 +901,7 @@ function PricingCard({
             >
               {f.ok ? '✓' : '–'}
             </span>
-            <span style={{ fontWeight: 400, color: f.ok ? '#FFFFFF' : 'rgba(255,255,255,0.3)' }}>{f.text}</span>
+            <span style={{ fontWeight: 400, color: f.ok ? '#2A2530' : 'rgba(42,37,48,0.30)' }}>{f.text}</span>
           </li>
         ))}
       </ul>

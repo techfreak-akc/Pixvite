@@ -121,52 +121,56 @@ function CreateInner() {
     : `Pay & create — $${PLANS[plan].price.toFixed(2)}`
 
   return (
-    <main style={{ background: '#F9F8F6', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
+    <main style={{ background: 'transparent', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
 
       {/* ── NAV ── */}
       <header
-        className="sticky top-0 z-50 px-6 py-4 flex items-center justify-between max-w-5xl mx-auto"
+        className="sticky top-0 z-50"
         style={{
-          background: 'rgba(255,255,255,0.95)',
-          backdropFilter: 'blur(16px)',
-          borderBottom: '1px solid #EDE9E3',
+          background: 'rgba(255,255,255,0.72)',
+          backdropFilter: 'blur(28px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(28px) saturate(160%)',
+          borderBottom: '1px solid rgba(0,0,0,0.06)',
+          boxShadow: '0 1px 0 rgba(255,255,255,0.9)',
         }}
       >
-        <Link
-          href="/"
-          style={{
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: 700,
-            fontSize: '1.2rem',
-            color: '#1C1917',
-            letterSpacing: '-0.01em',
-            textDecoration: 'none',
-          }}
-        >
-          Pixvite
-        </Link>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#A8A29E' }}>
-            Step {step + 1} of {STEPS.length}
-          </span>
-          <div
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <Link
+            href="/"
             style={{
-              width: 80,
-              height: 4,
-              background: '#EDE9E3',
-              borderRadius: 2,
-              overflow: 'hidden',
+              fontFamily: "'Playfair Display', serif",
+              fontWeight: 700,
+              fontSize: '1.25rem',
+              color: '#1A1827',
+              letterSpacing: '-0.01em',
+              textDecoration: 'none',
             }}
           >
+            Pixvite
+          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'rgba(42,37,48,0.5)' }}>
+              Step {step + 1} of {STEPS.length}
+            </span>
             <div
               style={{
-                height: '100%',
-                width: `${((step + 1) / STEPS.length) * 100}%`,
-                background: '#B45309',
+                width: 80,
+                height: 4,
+                background: 'rgba(0,0,0,0.08)',
                 borderRadius: 2,
-                transition: 'width 300ms ease',
+                overflow: 'hidden',
               }}
-            />
+            >
+              <div
+                style={{
+                  height: '100%',
+                  width: `${((step + 1) / STEPS.length) * 100}%`,
+                  background: '#F97316',
+                  borderRadius: 2,
+                  transition: 'width 300ms ease',
+                }}
+              />
+            </div>
           </div>
         </div>
       </header>
@@ -181,10 +185,12 @@ function CreateInner() {
         {/* Card */}
         <div
           style={{
-            background: '#FFFFFF',
-            borderRadius: 16,
-            border: '1px solid #EDE9E3',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.07)',
+            background: 'rgba(255,255,255,0.72)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            borderRadius: 20,
+            border: '1px solid rgba(255,255,255,0.5)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
             padding: '2rem',
           }}
         >
@@ -236,7 +242,7 @@ function CreateInner() {
           {/* Navigation buttons */}
           <div
             className="flex items-center justify-between gap-3 mt-8 pt-6"
-            style={{ borderTop: '1px solid #EDE9E3' }}
+            style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}
           >
             <button
               onClick={prev}
@@ -244,11 +250,12 @@ function CreateInner() {
               className="flex items-center gap-2 font-semibold transition-all disabled:opacity-40"
               style={{
                 fontFamily: "'DM Sans', sans-serif",
-                background: '#FFFFFF',
+                background: 'rgba(255,255,255,0.5)',
+                backdropFilter: 'blur(12px)',
                 borderRadius: 8,
-                border: '1.5px solid #EDE9E3',
+                border: '1px solid rgba(0,0,0,0.10)',
                 padding: '0.6rem 1.4rem',
-                color: '#1C1917',
+                color: '#1A1827',
                 fontSize: '0.9rem',
                 cursor: step === 0 || submitting ? 'not-allowed' : 'pointer',
               }}
@@ -263,10 +270,10 @@ function CreateInner() {
                 className="flex items-center gap-2 font-semibold text-white transition-all hover:scale-[1.02] active:scale-95"
                 style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  background: '#B45309',
+                  background: '#F97316',
                   borderRadius: 8,
                   border: 'none',
-                  boxShadow: '0 4px 18px rgba(180,83,9,0.28)',
+                  boxShadow: '0 4px 18px rgba(249,115,22,0.28)',
                   padding: '0.6rem 1.6rem',
                   fontSize: '0.9rem',
                   cursor: submitting ? 'not-allowed' : 'pointer',
@@ -281,10 +288,10 @@ function CreateInner() {
                 className="flex items-center gap-2 font-semibold text-white transition-all hover:scale-[1.02] active:scale-95"
                 style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  background: '#B45309',
+                  background: '#F97316',
                   borderRadius: 8,
                   border: 'none',
-                  boxShadow: '0 6px 24px rgba(180,83,9,0.35)',
+                  boxShadow: '0 6px 24px rgba(249,115,22,0.35)',
                   padding: '0.65rem 1.8rem',
                   fontSize: '0.95rem',
                   cursor: submitting ? 'not-allowed' : 'pointer',
@@ -367,7 +374,7 @@ function PlanPicker({ value, onChange }: { value: PlanType; onChange: (p: PlanTy
               border: selected ? '2px solid #B45309' : '1.5px solid #EDE9E3',
               background: selected ? '#FFFBEB' : '#FFFFFF',
               boxShadow: selected
-                ? '0 4px 20px rgba(180,83,9,0.14)'
+                ? '0 4px 20px rgba(249,115,22,0.14)'
                 : '0 2px 8px rgba(0,0,0,0.04)',
               cursor: 'pointer',
             }}
@@ -375,7 +382,7 @@ function PlanPicker({ value, onChange }: { value: PlanType; onChange: (p: PlanTy
             {p.badge && (
               <span
                 className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-widest font-bold text-white px-3 py-1 rounded-full whitespace-nowrap"
-                style={{ background: '#B45309', boxShadow: '0 3px 10px rgba(180,83,9,0.3)' }}
+                style={{ background: '#F97316', boxShadow: '0 3px 10px rgba(249,115,22,0.3)' }}
               >
                 {p.badge}
               </span>

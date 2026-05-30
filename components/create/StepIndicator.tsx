@@ -11,9 +11,11 @@ export function StepIndicator({ steps, current }: Props) {
     <div
       className="flex items-center w-full px-4 py-3 rounded-2xl"
       style={{
-        background: '#fdf2f8',
-        border: '2px solid rgba(244,114,182,0.2)',
-        boxShadow: 'inset -2px -2px 8px rgba(0,0,0,0.03)',
+        background: 'rgba(255,255,255,0.55)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        border: '1px solid rgba(255,255,255,0.5)',
+        boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
       }}
     >
       {steps.map((label, i) => {

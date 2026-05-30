@@ -56,7 +56,7 @@ export default async function DashboardPage({ params }: Props) {
     return (
       <div
         className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
-        style={{ background: '#F9F8F6', fontFamily: "'DM Sans', sans-serif" }}
+        style={{ background: 'transparent', fontFamily: "'DM Sans', sans-serif" }}
       >
         <div
           className="p-10 max-w-sm w-full"
@@ -97,7 +97,7 @@ export default async function DashboardPage({ params }: Props) {
   }
 
   return (
-    <div style={{ background: '#F9F8F6', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
+    <div style={{ background: 'transparent', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
 
       {/* ── NAV ── */}
       <header

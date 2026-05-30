@@ -197,7 +197,7 @@ function WaitlistForm() {
 /* ── Main page ───────────────────────────────────────────────── */
 export default function ComingSoonPage() {
   return (
-    <div style={{ background: '#F9F8F6', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
+    <div style={{ background: 'transparent', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
 
       {/* ── NAV ── */}
       <header

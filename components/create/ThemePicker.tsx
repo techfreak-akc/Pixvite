@@ -66,7 +66,7 @@ export function ThemePicker({ value, onChange, plan }: Props) {
           placeholder="Search themes…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="flex-1 min-w-[180px] h-10 px-4 rounded-full border border-slate-200 text-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-100 outline-none"
+          className="flex-1 min-w-[180px] h-10 px-4 rounded-full border border-stone-200 text-sm text-[#1A1827] focus:border-orange-700 focus:ring-2 focus:ring-orange-100 outline-none"
         />
       </div>
 
@@ -79,8 +79,8 @@ export function ThemePicker({ value, onChange, plan }: Props) {
             className={cn(
               'h-9 px-4 rounded-full text-sm font-semibold border transition-colors',
               filter === c.id
-                ? 'bg-pink-500 text-white border-pink-500'
-                : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                ? 'bg-orange-700 text-white border-orange-700'
+                : 'bg-white text-stone-600 border-stone-200 hover:border-stone-300'
             )}
           >
             {c.label}
@@ -99,14 +99,14 @@ export function ThemePicker({ value, onChange, plan }: Props) {
               onClick={() => handleClick(t)}
               className={cn(
                 'relative rounded-2xl p-4 text-center transition-all border-2',
-                selected ? 'border-pink-500 ring-4 ring-pink-100' : 'border-transparent hover:border-slate-200',
+                selected ? 'border-orange-700 ring-4 ring-orange-100' : 'border-transparent hover:border-stone-200',
                 locked && 'opacity-60'
               )}
               style={{ backgroundColor: t.colors.cardBg }}
               title={locked ? 'Upgrade to Party plan to unlock' : undefined}
             >
               {selected && !locked && (
-                <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-pink-500 text-white grid place-items-center">
+                <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-orange-700 text-white grid place-items-center">
                   <Check className="w-4 h-4" />
                 </span>
               )}
@@ -133,7 +133,7 @@ export function ThemePicker({ value, onChange, plan }: Props) {
       </div>
 
       {filtered.length === 0 && (
-        <p className="text-center text-slate-500 py-8">No themes match. Try clearing the search.</p>
+        <p className="text-center text-stone-500 py-8">No themes match. Try clearing the search.</p>
       )}
 
       <UpgradeModal

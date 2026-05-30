@@ -35,7 +35,7 @@ export default async function SuccessPage({ searchParams }: Props) {
   return (
     <main
       style={{
-        background: '#F9F8F6',
+        background: 'transparent',
         minHeight: '100vh',
         fontFamily: "'DM Sans', sans-serif",
       }}

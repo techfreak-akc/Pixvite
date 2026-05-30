@@ -72,7 +72,7 @@ function PlanButton({
   color: 'pink' | 'violet'
   onClick: () => void
 }) {
-  const bg = color === 'pink' ? 'bg-pink-500 hover:bg-pink-600' : 'bg-violet-600 hover:bg-violet-700'
+  const bg = color === 'pink' ? 'bg-orange-700 hover:bg-orange-800' : 'bg-orange-600 hover:bg-orange-700'
   return (
     <button
       onClick={onClick}
