@@ -50,7 +50,7 @@ export function LayoutPicker({ value, onChange, plan }: Props) {
               }}
               className={cn(
                 'rounded-2xl p-5 text-left border-2 transition-all relative',
-                selected && !locked ? 'border-pink-500 bg-pink-50/40 ring-4 ring-pink-100' : 'border-slate-200 bg-white hover:border-slate-300',
+                selected && !locked ? 'border-orange-700 bg-orange-50/40 ring-4 ring-orange-100' : 'border-slate-200 bg-white hover:border-slate-300',
                 locked && 'opacity-60'
               )}
             >
@@ -59,7 +59,7 @@ export function LayoutPicker({ value, onChange, plan }: Props) {
                   <Lock className="w-3 h-3" /> Party
                 </span>
               )}
-              <Icon className={cn('w-7 h-7 mb-3', selected && !locked ? 'text-pink-500' : 'text-slate-500')} />
+              <Icon className={cn('w-7 h-7 mb-3', selected && !locked ? 'text-orange-700' : 'text-slate-500')} />
               <div className="font-bold">{o.title}</div>
               <div className="text-sm text-slate-600 mt-1">{o.body}</div>
             </button>

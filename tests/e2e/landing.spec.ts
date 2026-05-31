@@ -11,16 +11,17 @@ test.describe('Landing Page', () => {
   test('nav links are present', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('link', { name: 'Pixvite' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Get started' }).first()).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Log in' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'How it works' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Themes', exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Pricing' })).toBeVisible()
   })
 
-  test('CTA button navigates to /create', async ({ page }) => {
+  test('CTA button redirects unauthenticated user to login with next=/create', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('link', { name: /Create free invite/i }).first().click()
-    await expect(page).toHaveURL(/\/create/)
+    await expect(page).toHaveURL(/\/login/)
+    await expect(page).toHaveURL(/next=%2Fcreate/)
   })
 
   test('pricing section shows Free and Party plans', async ({ page }) => {

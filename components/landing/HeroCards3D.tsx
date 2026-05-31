@@ -127,7 +127,7 @@ export function HeroCards3D() {
             </div>
             <div
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 800,
                 fontSize: '0.85rem',
                 color: '#fff',

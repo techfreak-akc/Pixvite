@@ -1,6 +1,6 @@
 // app/coming-soon/page.tsx
 // Coming Soon — Future event types + photo sharing + live TV wall
-// Design system: Playfair Display + DM Sans · stone/amber · #F9F8F6 bg
+// Design system: Cormorant Garamond + DM Sans · stone/amber · #F9F8F6 bg
 
 'use client'
 
@@ -130,7 +130,7 @@ function WaitlistForm() {
         <div style={{ fontSize: '2rem', marginBottom: 10 }}>🎉</div>
         <p
           style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 700,
             fontSize: '1.1rem',
             color: '#1C1917',
@@ -214,7 +214,7 @@ export default function ComingSoonPage() {
           <Link
             href="/"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: '1.2rem',
               color: '#1C1917',
@@ -275,7 +275,7 @@ export default function ComingSoonPage() {
 
         <h1
           style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 700,
             fontSize: 'clamp(2rem, 5vw, 3.2rem)',
             color: '#1C1917',
@@ -342,7 +342,7 @@ export default function ComingSoonPage() {
             <p style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#16A34A', marginBottom: 4 }}>
               ✓ Live today
             </p>
-            <p style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1rem', color: '#1C1917', marginBottom: 4 }}>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '1rem', color: '#1C1917', marginBottom: 4 }}>
               Animated birthday invites + guest photo sharing
             </p>
             <p style={{ fontSize: '0.82rem', color: '#78716C' }}>
@@ -386,7 +386,7 @@ export default function ComingSoonPage() {
           </p>
           <h2
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: 'clamp(1.4rem, 3vw, 2rem)',
               color: '#1C1917',
@@ -452,7 +452,7 @@ export default function ComingSoonPage() {
               <div style={{ fontSize: '2.4rem', marginBottom: 12 }}>{feat.icon}</div>
               <p
                 style={{
-                  fontFamily: "'Playfair Display', serif",
+                  fontFamily: "'Cormorant Garamond', serif",
                   fontWeight: 700,
                   fontSize: '1.15rem',
                   color: '#1C1917',
@@ -515,7 +515,7 @@ export default function ComingSoonPage() {
             </p>
             <h2
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(1.4rem, 3vw, 2rem)',
                 color: '#1C1917',
@@ -564,7 +564,7 @@ export default function ComingSoonPage() {
                 <div>
                   <div
                     style={{
-                      fontFamily: "'Playfair Display', serif",
+                      fontFamily: "'Cormorant Garamond', serif",
                       fontWeight: 700,
                       fontSize: '1rem',
                       color: '#1C1917',
@@ -618,7 +618,7 @@ export default function ComingSoonPage() {
         </p>
         <h2
           style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 700,
             fontSize: 'clamp(1.6rem, 4vw, 2.2rem)',
             color: '#1C1917',
@@ -649,7 +649,7 @@ export default function ComingSoonPage() {
           <Link
             href="/"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: '1.1rem',
               color: '#1C1917',

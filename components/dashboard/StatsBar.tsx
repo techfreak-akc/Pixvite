@@ -80,7 +80,7 @@ export function StatsBar({ totalRsvps, attending, notAttending, photoCount, part
           </div>
           <div
             className={`font-bold ${card.isText ? 'text-xl' : 'text-4xl'} leading-none mb-1`}
-            style={{ color: card.valueColor, fontFamily: "'Fredoka', sans-serif" }}
+            style={{ color: card.valueColor, fontFamily: "'DM Sans', sans-serif" }}
           >
             {card.value}
           </div>

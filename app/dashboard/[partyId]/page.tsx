@@ -1,5 +1,5 @@
 // app/dashboard/[partyId]/page.tsx — Host dashboard
-// Design system: Playfair Display + DM Sans · stone/amber · #F9F8F6 bg
+// Design system: Cormorant Garamond + DM Sans · stone/amber · #F9F8F6 bg
 
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -48,11 +48,12 @@ export default async function DashboardPage({ params }: Props) {
   const { label: countdown } = daysUntil(party.date)
   const planAllowsPhotos = party.plan === 'party'
 
-  const isExpired = party.dashboard_expires_at
-    ? new Date(party.dashboard_expires_at) < new Date()
-    : false
+  // Dashboard expiry disabled — re-enable when plan gating is ready
+  // const isExpired = party.dashboard_expires_at
+  //   ? new Date(party.dashboard_expires_at) < new Date()
+  //   : false
 
-  if (isExpired) {
+  if (false) {
     return (
       <div
         className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
@@ -69,7 +70,7 @@ export default async function DashboardPage({ params }: Props) {
         >
           <div className="text-5xl mb-5">⏰</div>
           <h1
-            style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.6rem', color: '#1C1917', marginBottom: 10 }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '1.6rem', color: '#1C1917', marginBottom: 10 }}
           >
             Dashboard expired
           </h1>
@@ -114,7 +115,7 @@ export default async function DashboardPage({ params }: Props) {
           <Link
             href="/"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: '1.2rem',
               color: '#1C1917',
@@ -159,7 +160,7 @@ export default async function DashboardPage({ params }: Props) {
               </p>
               <h1
                 style={{
-                  fontFamily: "'Playfair Display', serif",
+                  fontFamily: "'Cormorant Garamond', serif",
                   fontWeight: 700,
                   fontSize: 'clamp(1.2rem, 3vw, 1.6rem)',
                   color: '#1C1917',
@@ -193,6 +194,7 @@ export default async function DashboardPage({ params }: Props) {
           partyId={party.id}
           childName={party.child_name}
           appUrl={appUrl()}
+          plan={party.plan}
         />
 
         {/* ── GUEST LIST ── */}
@@ -236,7 +238,7 @@ export default async function DashboardPage({ params }: Props) {
             <div style={{ fontSize: '2.4rem', marginBottom: 12 }}>📺</div>
             <p
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 700,
                 fontSize: '1rem',
                 color: '#1C1917',
@@ -278,7 +280,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <h2
       style={{
-        fontFamily: "'Playfair Display', serif",
+        fontFamily: "'Cormorant Garamond', serif",
         fontWeight: 700,
         fontSize: '1.15rem',
         color: '#1C1917',
@@ -307,7 +309,7 @@ function UpgradeGate({ icon, title, body, cta }: {
       <div style={{ fontSize: '2.4rem', marginBottom: 14 }}>{icon}</div>
       <p
         style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "'Cormorant Garamond', serif",
           fontWeight: 700,
           fontSize: '1rem',
           color: '#1C1917',

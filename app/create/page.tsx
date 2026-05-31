@@ -1,11 +1,11 @@
 'use client'
 
 // Design system — matches landing page
-// Fonts: Playfair Display (headings) · DM Sans (body)
+// Fonts: Cormorant Garamond (headings) · DM Sans (body)
 // Colors: stone-900 #1C1917 · amber #B45309 · muted #78716C · border #EDE9E3
 // Surfaces: white #FFFFFF · warm off-white #F9F8F6
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Sparkles, Check } from 'lucide-react'
 import { ToastProvider, useToast } from '@/components/ui/Toast'
@@ -21,6 +21,7 @@ import {
 import { THEMES, getTheme } from '@/lib/themeConfig'
 import { FREE_THEMES, PLANS, type LayoutType, type PlanType } from '@/types'
 import { isEmail, formatPartyDate } from '@/lib/utils'
+import { createClient } from '@/lib/supabase/client'
 
 const STEPS = ['Plan', 'Theme', 'Layout', 'Party', 'Host']
 
@@ -28,6 +29,7 @@ function CreateInner() {
   const toast = useToast()
   const [step, setStep] = useState(0)
   const [submitting, setSubmitting] = useState(false)
+  const [sessionEmail, setSessionEmail] = useState<string | null>(null)
 
   const [plan, setPlan] = useState<PlanType>('free')
   const [themeId, setThemeId] = useState<string>(THEMES[0].id)
@@ -38,6 +40,17 @@ function CreateInner() {
   const [host, setHost] = useState<HostDetails>({
     hostName: '', hostEmail: '', hostPhone: '',
   })
+
+  // Auto-fill host email from logged-in session
+  useEffect(() => {
+    const supabase = createClient()
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user?.email) {
+        setSessionEmail(user.email)
+        setHost((h) => ({ ...h, hostEmail: user.email! }))
+      }
+    })
+  }, [])
 
   const theme = useMemo(() => getTheme(themeId), [themeId])
 
@@ -85,19 +98,17 @@ function CreateInner() {
       })
       const createBody = await createRes.json()
       if (!createRes.ok) {
-        if (createBody.error === 'free_limit_reached') {
-          toast.push('You\'ve already used your free invite. Upgrade to Party or Premium to create more.', 'error')
-        } else {
-          toast.push(createBody.error || 'Could not save party', 'error')
-        }
+        toast.push(createBody.error || 'Could not save party', 'error')
         setSubmitting(false); return
       }
       const partyId = createBody.partyId as string
-      if (plan === 'free') { window.location.href = `/create/success?partyId=${partyId}`; return }
+      const accessToken = createBody.accessToken as string | null
+      const successUrl = `/create/success?partyId=${partyId}${accessToken ? `&accessToken=${accessToken}` : ''}`
+      if (plan === 'free') { window.location.href = successUrl; return }
       const checkoutRes = await fetch('/api/stripe/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ partyId, plan }),
+        body: JSON.stringify({ partyId, plan, accessToken }),
       })
       const checkoutBody = await checkoutRes.json()
       if (!checkoutRes.ok || !checkoutBody.url) {
@@ -138,7 +149,7 @@ function CreateInner() {
           <Link
             href="/"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: '1.25rem',
               color: '#1A1827',
@@ -224,6 +235,7 @@ function CreateInner() {
                 value={host}
                 onChange={(next) => setHost((h) => ({ ...h, ...next }))}
                 errors={stepErrors.host}
+                lockedEmail={sessionEmail ?? undefined}
               />
               <Summary
                 themeName={theme?.name || ''}
@@ -316,7 +328,7 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
     <div>
       <h1
         style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "'Cormorant Garamond', serif",
           fontSize: 'clamp(1.4rem, 4vw, 1.9rem)',
           color: '#1C1917',
           fontWeight: 700,
@@ -388,10 +400,10 @@ function PlanPicker({ value, onChange }: { value: PlanType; onChange: (p: PlanTy
               </span>
             )}
 
-            <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.05rem', color: '#1C1917', marginBottom: 2 }}>
+            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '1.05rem', color: '#1C1917', marginBottom: 2 }}>
               {p.label}
             </div>
-            <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '2rem', color: '#1C1917', marginBottom: 12, letterSpacing: '-0.02em' }}>
+            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '2rem', color: '#1C1917', marginBottom: 12, letterSpacing: '-0.02em' }}>
               {p.price}
             </div>
 
@@ -443,7 +455,7 @@ function Summary({ themeName, themeEmoji, layout, plan, childName, age, date, ti
       }}
     >
       <div
-        style={{ fontWeight: 700, marginBottom: 10, color: '#B45309', fontFamily: "'Playfair Display', serif", fontSize: '0.95rem' }}
+        style={{ fontWeight: 700, marginBottom: 10, color: '#B45309', fontFamily: "'Cormorant Garamond', serif", fontSize: '0.95rem' }}
       >
         Order summary
       </div>

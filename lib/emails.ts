@@ -295,6 +295,74 @@ export async function sendExpiryWarning(params: {
 }
 
 // ---------------------------------------------------------------------------
+// 5. Party created — sent immediately on creation for all plans
+//    Includes personal access link so the host can always find their parties
+// ---------------------------------------------------------------------------
+
+export async function sendPartyCreated(params: {
+  hostEmail: string
+  hostName: string
+  childName: string
+  inviteUrl: string
+  dashboardUrl: string
+  accessLink: string
+}): Promise<void> {
+  const { hostEmail, hostName, childName, inviteUrl, dashboardUrl, accessLink } = params
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f9fafb;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb;padding:40px 0;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+        <tr><td style="background:#C85A08;padding:32px 40px;">
+          <p style="margin:0;font-size:22px;font-weight:700;color:#ffffff;font-family:Georgia,serif;">Pixvite</p>
+        </td></tr>
+        <tr><td style="padding:40px;">
+          <p style="margin:0 0 8px;font-size:20px;font-weight:700;color:#1A1827;font-family:Georgia,serif;">🎉 ${escapeHtml(childName)}'s invite is ready!</p>
+          <p style="margin:0 0 28px;font-size:15px;color:#6b7280;">Hi ${escapeHtml(hostName)}, your party invite is live. Share it with your guests and start collecting RSVPs.</p>
+
+          <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="padding-right:8px;" width="50%">
+                <a href="${inviteUrl}" style="display:block;text-align:center;background:#C85A08;color:#ffffff;text-decoration:none;padding:14px 16px;border-radius:8px;font-size:14px;font-weight:600;">View Invite</a>
+              </td>
+              <td style="padding-left:8px;" width="50%">
+                <a href="${dashboardUrl}" style="display:block;text-align:center;background:#1A1827;color:#ffffff;text-decoration:none;padding:14px 16px;border-radius:8px;font-size:14px;font-weight:600;">Dashboard</a>
+              </td>
+            </tr>
+          </table>
+
+          <div style="margin-top:32px;background:#FFF8F4;border:1.5px solid rgba(200,90,8,0.2);border-radius:10px;padding:20px 24px;">
+            <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#C85A08;text-transform:uppercase;letter-spacing:0.08em;">🔖 Your personal link</p>
+            <p style="margin:0 0 14px;font-size:14px;color:#6b7280;line-height:1.5;">Bookmark this link — click it anytime to instantly access all your Pixvite parties without logging in.</p>
+            <a href="${accessLink}" style="display:block;background:#ffffff;border:1px solid rgba(200,90,8,0.25);border-radius:8px;padding:12px 16px;font-size:13px;color:#C85A08;text-decoration:none;word-break:break-all;font-weight:600;">${accessLink}</a>
+            <p style="margin:10px 0 0;font-size:12px;color:#9ca3af;">Treat this like a password — anyone with this link can see your parties.</p>
+          </div>
+        </td></tr>
+        <tr><td style="padding:24px 40px;border-top:1px solid #e5e7eb;text-align:center;font-size:12px;color:#9ca3af;">
+          Pixvite &mdash; Beautiful birthday party invites
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`
+
+  try {
+    await resend.emails.send({
+      from: RESEND_FROM,
+      to: hostEmail,
+      subject: `🎈 ${childName}'s invite is ready — save your personal link`,
+      html,
+    })
+  } catch (err) {
+    console.error('[sendPartyCreated] Failed to send email:', err)
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Internal helpers
 // ---------------------------------------------------------------------------
 

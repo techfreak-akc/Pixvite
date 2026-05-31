@@ -1,15 +1,27 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, Suspense } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
 export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
+  )
+}
+
+function LoginForm() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
+
+  const searchParams = useSearchParams()
+  const next = searchParams.get('next') ?? '/my-parties'
 
   const supabase = createClient()
 
@@ -19,7 +31,7 @@ export default function LoginPage() {
     const origin = window.location.origin
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${origin}/auth/callback` },
+      options: { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` },
     })
     if (error) {
       setError(error.message)
@@ -35,7 +47,7 @@ export default function LoginPage() {
     const origin = window.location.origin
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: `${origin}/auth/callback` },
+      options: { emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` },
     })
     setLoading(false)
     if (error) {
@@ -78,7 +90,7 @@ export default function LoginPage() {
           <Link
             href="/"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: '1.55rem',
               color: '#1A1827',
@@ -94,7 +106,7 @@ export default function LoginPage() {
         {/* Heading */}
         <h1
           style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 700,
             fontSize: '1.75rem',
             color: '#1A1827',
@@ -165,7 +177,7 @@ export default function LoginPage() {
             </svg>
             <h2
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 700,
                 fontSize: '1.1rem',
                 color: '#1A1827',

@@ -1,11 +1,16 @@
 // app/page.tsx — Landing page
-// Design: Gallery Editorial · Playfair Display + DM Sans
+// Design: Gallery Editorial · Cormorant Garamond + DM Sans
 // Aesthetic: Paperless Post-inspired — card-forward, white space, refined, curated
 
 import Link from 'next/link'
 import { ScrollReveal } from '@/components/landing/ScrollReveal'
+import { createServerClient } from '@/lib/supabase/server'
+import { NavMenu } from '@/components/nav/NavMenu'
 
-export default function HomePage() {
+export default async function HomePage() {
+  const supabase = createServerClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
   return (
     <main
       className="min-h-screen overflow-x-hidden"
@@ -28,7 +33,7 @@ export default function HomePage() {
           <Link
             href="/"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: '1.25rem',
               color: '#1A1827',
@@ -81,24 +86,15 @@ export default function HomePage() {
             </Link>
           </nav>
 
-          {/* Right side: My parties + Get started */}
+          {/* Right side: auth-aware */}
           <div className="hidden md:flex items-center gap-3 ml-auto">
-            <Link
-              href="/my-parties"
-              style={{
-                textDecoration: 'none',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-                color: 'rgba(42,37,48,0.62)',
-                transition: 'color 150ms',
-              }}
-              className="hover:text-[#1A1827]"
-            >
-              My parties
-            </Link>
-            <Link href="/create" className="liquid-glass-btn liquid-glass-btn-primary liquid-glass-btn-sm">
-              Get started
-            </Link>
+            {user ? (
+              <NavMenu userEmail={user.email ?? ''} />
+            ) : (
+              <Link href="/login" className="liquid-glass-btn liquid-glass-btn-sm">
+                Log in
+              </Link>
+            )}
           </div>
 
         </div>
@@ -159,7 +155,7 @@ export default function HomePage() {
 
             <h1
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(2.8rem, 7vw, 5.4rem)',
                 lineHeight: 1.07,
@@ -263,7 +259,7 @@ export default function HomePage() {
               10 free animated themes
             </span>
           </div>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#1A1827', letterSpacing: '-0.02em', lineHeight: 1.15, marginBottom: 10 }}>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#1A1827', letterSpacing: '-0.02em', lineHeight: 1.15, marginBottom: 10 }}>
             A theme for every birthday.
           </h2>
           <p style={{ color: 'rgba(42,37,48,0.5)', fontSize: '0.95rem', fontFamily: "'DM Sans', sans-serif" }}>
@@ -341,7 +337,7 @@ export default function HomePage() {
                   </div>
                   {/* Label strip */}
                   <div style={{ background: 'rgba(10,6,20,0.92)', backdropFilter: 'blur(12px)', padding: '10px 14px 12px', borderTop: `1px solid rgba(${card.glow},0.3)` }}>
-                    <p style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '0.85rem', color: '#FFFFFF', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>
+                    <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '0.85rem', color: '#FFFFFF', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>
                       {card.name}
                     </p>
                     <p style={{ fontSize: '0.58rem', color: `rgba(${card.glow},0.9)`, fontWeight: 700, letterSpacing: '0.08em', marginTop: 2, fontFamily: "'DM Sans', sans-serif", textTransform: 'uppercase' }}>
@@ -418,7 +414,7 @@ export default function HomePage() {
             </p>
             <h2
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
                 color: '#1A1827',
@@ -437,7 +433,7 @@ export default function HomePage() {
                 <div style={{ textAlign: 'center' }}>
                   <div
                     style={{
-                      fontFamily: "'Playfair Display', serif",
+                      fontFamily: "'Cormorant Garamond', serif",
                       fontWeight: 700,
                       fontSize: '4.5rem',
                       color: 'rgba(42,37,48,0.09)',
@@ -450,7 +446,7 @@ export default function HomePage() {
                   </div>
                   <h3
                     style={{
-                      fontFamily: "'Playfair Display', serif",
+                      fontFamily: "'Cormorant Garamond', serif",
                       fontWeight: 700,
                       fontSize: '1.1rem',
                       color: '#1A1827',
@@ -480,7 +476,7 @@ export default function HomePage() {
             </p>
             <h2
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
                 color: '#1A1827',
@@ -508,7 +504,7 @@ export default function HomePage() {
                   <div style={{ fontSize: '1.8rem', marginBottom: 18 }}>{f.emoji}</div>
                   <h3
                     style={{
-                      fontFamily: "'Playfair Display', serif",
+                      fontFamily: "'Cormorant Garamond', serif",
                       fontWeight: 700,
                       fontSize: '1.05rem',
                       color: '#1A1827',
@@ -557,7 +553,7 @@ export default function HomePage() {
             </p>
             <h2
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 700,
                 fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
                 color: '#1A1827',
@@ -629,7 +625,7 @@ export default function HomePage() {
           </p>
           <h2
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: 'clamp(2.2rem, 5vw, 3.8rem)',
               color: '#1A1827',
@@ -663,7 +659,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <span
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               color: '#1A1827',
               fontSize: '1.05rem',
@@ -863,7 +859,7 @@ function PricingCard({
 
       <h3
         style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "'Cormorant Garamond', serif",
           fontWeight: 700,
           fontSize: '1.05rem',
           color: '#1A1827',
@@ -875,7 +871,7 @@ function PricingCard({
 
       <div
         style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "'Cormorant Garamond', serif",
           fontWeight: 700,
           fontSize: '2.2rem',
           color: '#1A1827',

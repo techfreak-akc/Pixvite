@@ -1,18 +1,13 @@
 // app/party/[partyId]/page.tsx
 //
-// The universal party URL. Behaviour changes based on the date:
-//   before party  → animated invite + RSVP form
-//   party day     → photo upload
-//   after party   → photo gallery
+// Guest invite page — always shows the animated invite + RSVP form.
+// Photo upload lives at /party/[partyId]/photos (separate link shared by host).
 
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { createServiceClient } from '@/lib/supabase/server'
-import { getPartyMode } from '@/lib/utils'
 import { getTheme } from '@/lib/themeConfig'
 import { InviteRenderer } from '@/components/invite/InviteRenderer'
-import { PhotoUpload } from '@/components/photos/PhotoUpload'
-import { PhotoGallery } from '@/components/dashboard/PhotoGallery'
 import { RSVPLimitMessage } from '@/components/invite/RSVPLimitMessage'
 import type { Party } from '@/types'
 
@@ -66,79 +61,22 @@ export default async function PartyPage({ params }: Props) {
   }
 
   const partyData = party as Party
-  const mode = getPartyMode(party.date)
   const theme = getTheme(party.theme)
   const isFree = party.plan === 'free'
   const rsvpFull = isFree && (party.rsvp_count ?? 0) >= 20
 
-  if (mode === 'invite') {
-    if (rsvpFull) {
-      return (
-        <div className="relative">
-          <RSVPLimitMessage childName={party.child_name} theme={theme} />
-          {isFree && <Watermark />}
-        </div>
-      )
-    }
+  if (rsvpFull) {
     return (
       <div className="relative">
-        <InviteRenderer party={partyData} />
+        <RSVPLimitMessage childName={party.child_name} theme={theme} />
         {isFree && <Watermark />}
       </div>
     )
   }
-
-  if (mode === 'photos') {
-    const showPhotoUpload = ['party', 'premium'].includes(party.plan)
-    return (
-      <div className="relative min-h-screen" style={{ backgroundColor: theme?.colors.background || '#fff' }}>
-        <div className="px-6 py-4 flex items-center gap-3" style={{ backgroundColor: theme?.colors.primary || '#ec4899' }}>
-          <span className="text-3xl">{theme?.emoji || '🎉'}</span>
-          <div>
-            <div className="font-display font-extrabold text-white text-lg">{party.child_name}'s Party</div>
-            <div className="text-white/80 text-sm">{showPhotoUpload ? 'Share your photos! 📸' : 'Thanks for coming! 🎉'}</div>
-          </div>
-        </div>
-        {showPhotoUpload && theme ? (
-          <PhotoUpload partyId={party.id} childName={party.child_name} theme={theme} />
-        ) : (
-          <div className="flex items-center justify-center py-20 px-6 text-center">
-            <div>
-              <div className="text-6xl mb-4">🎉</div>
-              <h2 className="font-display font-extrabold text-2xl mb-2">Thanks for coming!</h2>
-              <p className="text-slate-600">We hope you had an amazing time.</p>
-            </div>
-          </div>
-        )}
-        {isFree && <Watermark />}
-      </div>
-    )
-  }
-
-  // Gallery mode
-  const { data: photos } = await supabase
-    .from('photos')
-    .select('*')
-    .eq('party_id', party.id)
-    .order('created_at', { ascending: false })
 
   return (
-    <div className="relative min-h-screen bg-slate-50">
-      <div className="px-6 py-5 flex items-center gap-3" style={{ backgroundColor: theme?.colors.primary || '#ec4899' }}>
-        <span className="text-3xl">{theme?.emoji || '🎉'}</span>
-        <div>
-          <div className="font-display font-extrabold text-white text-xl">{party.child_name}'s Party Memories 📸</div>
-          <div className="text-white/80 text-sm">{photos?.length || 0} photos captured</div>
-        </div>
-      </div>
-      <div className="max-w-5xl mx-auto px-4 py-8">
-        <PhotoGallery
-          photos={photos || []}
-          partyId={party.id}
-          childName={party.child_name}
-          planAllowsPhotos={['party', 'premium'].includes(party.plan)}
-        />
-      </div>
+    <div className="relative">
+      <InviteRenderer party={partyData} />
       {isFree && <Watermark />}
     </div>
   )

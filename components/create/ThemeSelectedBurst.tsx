@@ -218,7 +218,7 @@ export function ThemeSelectedBurst({ themeId, emoji, name, onDone }: ThemeSelect
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: preset.duration.fast, duration: preset.duration.fast, ease: 'easeOut' }}
             style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
               fontWeight: 700,
               fontSize: '1.35rem',
               color: '#1e1b4b',

@@ -9,10 +9,10 @@ test.describe('Navigation & Routes', () => {
     expect(errors).toHaveLength(0)
   })
 
-  test('/create loads without errors', async ({ page }) => {
+  test('/login loads without errors', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', err => errors.push(err.message))
-    await page.goto('/create')
+    await page.goto('/login')
     await page.waitForLoadState('networkidle')
     expect(errors).toHaveLength(0)
   })

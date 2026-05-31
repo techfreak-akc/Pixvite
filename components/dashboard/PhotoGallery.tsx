@@ -66,7 +66,7 @@ export function PhotoGallery({ photos, partyId, childName, planAllowsPhotos }: P
         <button
           onClick={downloadAll}
           disabled={downloading}
-          className="flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 text-sm font-semibold disabled:opacity-60 transition-colors"
+          className="flex items-center gap-2 rounded-xl bg-orange-700 hover:bg-orange-800 text-white px-4 py-2 text-sm font-semibold disabled:opacity-60 transition-colors"
         >
           <Download className="w-4 h-4" />
           {downloading ? 'Preparing...' : 'Download all'}

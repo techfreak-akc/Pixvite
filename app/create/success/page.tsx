@@ -1,5 +1,5 @@
 // app/create/success/page.tsx
-// Design system: Playfair Display + DM Sans · stone/amber · #F9F8F6 bg
+// Design system: Cormorant Garamond + DM Sans · stone/amber · #F9F8F6 bg
 
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -9,16 +9,18 @@ import { SharePanel } from '@/components/share/SharePanel'
 import { getTheme } from '@/lib/themeConfig'
 import { appUrl, formatPartyDate, dashboardUrl, inviteUrl } from '@/lib/utils'
 import { InviteRenderer } from '@/components/invite/InviteRenderer'
+import { PersonalLinkCopy } from '@/components/share/PersonalLinkCopy'
 import type { Party } from '@/types'
 
 interface Props {
-  searchParams: { partyId?: string; session_id?: string }
+  searchParams: { partyId?: string; session_id?: string; accessToken?: string }
 }
 
 export const dynamic = 'force-dynamic'
 
 export default async function SuccessPage({ searchParams }: Props) {
   const partyId = searchParams.partyId
+  const accessToken = searchParams.accessToken ?? null
   if (!partyId) redirect('/create')
 
   const supabase = createServiceClient()
@@ -55,7 +57,7 @@ export default async function SuccessPage({ searchParams }: Props) {
           <Link
             href="/"
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: '1.2rem',
               color: '#1C1917',
@@ -121,7 +123,7 @@ export default async function SuccessPage({ searchParams }: Props) {
         </p>
         <h1
           style={{
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 700,
             fontSize: 'clamp(1.8rem, 5vw, 2.8rem)',
             color: '#1C1917',
@@ -228,7 +230,7 @@ export default async function SuccessPage({ searchParams }: Props) {
               <div>
                 <div
                   style={{
-                    fontFamily: "'Playfair Display', serif",
+                    fontFamily: "'Cormorant Garamond', serif",
                     fontWeight: 700,
                     fontSize: '1.1rem',
                     color: '#1C1917',
@@ -254,7 +256,7 @@ export default async function SuccessPage({ searchParams }: Props) {
             }}
           >
             <h2
-              style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.1rem', color: '#1C1917', marginBottom: 4 }}
+              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '1.1rem', color: '#1C1917', marginBottom: 4 }}
             >
               Share with your guests
             </h2>
@@ -268,6 +270,49 @@ export default async function SuccessPage({ searchParams }: Props) {
               appUrl={appUrl()}
             />
           </div>
+
+          {/* Personal access link */}
+          {accessToken && (
+            <div
+              className="p-5"
+              style={{
+                background: 'rgba(255,255,255,0.72)',
+                backdropFilter: 'blur(24px)',
+                borderRadius: 14,
+                border: '1.5px solid rgba(200,90,8,0.18)',
+                boxShadow: '0 2px 12px rgba(200,90,8,0.06)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 14 }}>
+                <div
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 12,
+                    background: 'rgba(200,90,8,0.09)',
+                    border: '1px solid rgba(200,90,8,0.15)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    fontSize: '1.4rem',
+                  }}
+                  aria-hidden="true"
+                >
+                  🔖
+                </div>
+                <div>
+                  <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '1rem', color: '#1A1827', marginBottom: 3 }}>
+                    Your personal link
+                  </h2>
+                  <p style={{ fontSize: '0.82rem', color: 'rgba(42,37,48,0.60)', lineHeight: 1.5 }}>
+                    Bookmark this to access all your parties anytime — no login needed.
+                  </p>
+                </div>
+              </div>
+              <PersonalLinkCopy token={accessToken} appUrl={appUrl()} />
+            </div>
+          )}
 
           {/* Dashboard CTA */}
           <Link
@@ -296,7 +341,7 @@ export default async function SuccessPage({ searchParams }: Props) {
               <LayoutDashboard className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1rem', color: '#1C1917' }}>
+              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: '1rem', color: '#1C1917' }}>
                 Go to your dashboard →
               </div>
               <div style={{ fontSize: '0.85rem', color: '#78716C', marginTop: 2 }}>

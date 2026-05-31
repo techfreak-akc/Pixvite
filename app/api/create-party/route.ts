@@ -8,6 +8,7 @@ import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { generatePartyId } from '@/lib/generatePartyId'
 import { isEmail } from '@/lib/utils'
+import { sendPartyCreated } from '@/lib/emails'
 import type { LayoutType, PlanType } from '@/types'
 
 export const runtime = 'nodejs'
@@ -63,24 +64,6 @@ export async function POST(req: Request) {
 
   const supabase = createServiceClient()
 
-  // Enforce 1 free invite per email
-  if (plan === 'free') {
-    const { data: existing } = await supabase
-      .from('parties')
-      .select('id')
-      .eq('host_email', hostEmail)
-      .eq('plan', 'free')
-      .limit(1)
-      .single()
-
-    if (existing) {
-      return NextResponse.json(
-        { error: 'free_limit_reached', message: 'You have already used your free invite. Upgrade to create more.' },
-        { status: 409 }
-      )
-    }
-  }
-
   const partyId = generatePartyId(childName, theme)
 
   const partyDateIso = (() => {
@@ -122,17 +105,31 @@ export async function POST(req: Request) {
 
   if (error) {
     console.error('[create-party]', error)
-    if (error.message.includes('free_limit_reached')) {
-      return NextResponse.json(
-        { error: 'free_limit_reached', message: 'You have already used your free invite. Upgrade to create more.' },
-        { status: 409 }
-      )
-    }
     return NextResponse.json(
       { error: 'Could not save party', detail: error.message },
       { status: 500 }
     )
   }
 
-  return NextResponse.json({ partyId })
+  // Upsert a persistent access token for this host email
+  const { data: tokenRow } = await supabase
+    .from('host_tokens')
+    .upsert({ email: hostEmail }, { onConflict: 'email', ignoreDuplicates: false })
+    .select('token')
+    .single()
+
+  const accessToken = tokenRow?.token ?? null
+
+  // Email the host their invite link + personal access link
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+  void sendPartyCreated({
+    hostEmail,
+    hostName,
+    childName,
+    inviteUrl: `${appUrl}/party/${partyId}`,
+    dashboardUrl: `${appUrl}/dashboard/${partyId}`,
+    accessLink: accessToken ? `${appUrl}/access/${accessToken}` : `${appUrl}/my-parties`,
+  })
+
+  return NextResponse.json({ partyId, accessToken })
 }

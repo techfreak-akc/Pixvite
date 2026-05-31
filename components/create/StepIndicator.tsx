@@ -34,21 +34,21 @@ export function StepIndicator({ steps, current }: Props) {
                         color: '#fff',
                         border: '3px solid rgba(255,255,255,0.4)',
                         boxShadow: '0 4px 12px rgba(16,185,129,0.35)',
-                        fontFamily: "'Fredoka', sans-serif",
+                        fontFamily: "'DM Sans', sans-serif",
                       }
                     : active
                     ? {
-                        background: 'linear-gradient(135deg, #ec4899, #db2777)',
+                        background: 'linear-gradient(135deg, #C85A08, #a84706)',
                         color: '#fff',
                         border: '3px solid rgba(255,255,255,0.4)',
-                        boxShadow: '0 4px 14px rgba(219,39,119,0.4)',
-                        fontFamily: "'Fredoka', sans-serif",
+                        boxShadow: '0 4px 14px rgba(200,90,8,0.4)',
+                        fontFamily: "'DM Sans', sans-serif",
                       }
                     : {
-                        background: '#e2e8f0',
-                        color: '#94a3b8',
+                        background: 'rgba(0,0,0,0.07)',
+                        color: 'rgba(42,37,48,0.40)',
                         border: '3px solid rgba(255,255,255,0.6)',
-                        fontFamily: "'Fredoka', sans-serif",
+                        fontFamily: "'DM Sans', sans-serif",
                       }
                 }
               >
@@ -56,7 +56,10 @@ export function StepIndicator({ steps, current }: Props) {
               </div>
               <span
                 className="text-[0.6rem] font-bold uppercase tracking-wide hidden md:block"
-                style={{ color: active ? '#db2777' : done ? '#059669' : '#94a3b8', fontFamily: "'Nunito', sans-serif" }}
+                style={{
+                  color: active ? '#C85A08' : done ? '#059669' : 'rgba(42,37,48,0.40)',
+                  fontFamily: "'DM Sans', sans-serif",
+                }}
               >
                 {label}
               </span>
@@ -69,7 +72,7 @@ export function StepIndicator({ steps, current }: Props) {
                 style={{
                   background: done
                     ? 'linear-gradient(90deg, #10b981, #34d399)'
-                    : 'rgba(244,114,182,0.2)',
+                    : 'rgba(0,0,0,0.08)',
                 }}
               />
             )}
